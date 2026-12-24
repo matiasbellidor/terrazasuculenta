@@ -19,8 +19,8 @@ const nextConfig = {
     ];
   },
   images: {
-    // 90 solo para la ilustración de portada, que tiene trazos finos.
-    qualities: [75, 90],
+    // AVIF primero: pesa menos que WebP con la misma nitidez.
+    formats: ["image/avif", "image/webp"],
   },
   turbopack: {
     rules: {

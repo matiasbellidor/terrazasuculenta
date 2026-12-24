@@ -1,69 +1,120 @@
+import Image from "next/image";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import BotonIdioma from "@/components/BotonIdioma";
+import BotonPedido from "@/components/BotonPedido";
 import { InstagramIcon, WhatsAppIcon } from "@/components/IconosMarca";
-import LogoMarca from "@/components/LogoMarca";
-import { INSTAGRAM_URL, linkWhatsApp } from "@/lib/datos";
+import { INSTAGRAM_URL } from "@/lib/datos";
 import { conIdioma } from "@/lib/idiomas";
+import { linkWhatsApp } from "@/lib/mensaje";
 import { textos } from "@/lib/textos";
 
-const linkExterno = { target: "_blank", rel: "noopener noreferrer" };
-const claseEnlace =
-  "hidden rounded-lg px-3 py-2 text-sm font-medium text-ink/70 transition hover:text-sage-dark";
+const externo = { target: "_blank", rel: "noopener noreferrer" };
+
+export function Marca({ inicio }) {
+  return (
+    <Link href={inicio} className="marca">
+      <Image
+        src="/images/roseta.svg"
+        alt=""
+        width={44}
+        height={44}
+        unoptimized
+        loading="eager"
+        className="logo-roseta"
+        data-tras-intro=""
+      />
+      <span className="marca-nombre">
+        Terraza <span>Suculenta</span>
+      </span>
+    </Link>
+  );
+}
 
 // `ruta`: ruta de la página actual sin idioma, para que el botón de idioma lleve a su equivalente.
-export default function Navbar({ idioma, ruta = "/" }) {
+// `sobreFoto`: la página empieza con una foto oscura y el encabezado va transparente encima.
+export default function Navbar({ idioma, ruta = "/", sobreFoto = false }) {
   const t = textos[idioma];
   const inicio = conIdioma(idioma);
+  const seccion = (ancla) => (ruta === "/" ? `#${ancla}` : `${inicio}#${ancla}`);
+  const enlaces = [
+    ["catalogo", t.nav.catalogo],
+    ["regalos", t.nav.regalos],
+    ["como-comprar", t.nav.comoComprar],
+  ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/5 bg-cream/85 backdrop-blur-md">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href={inicio} className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <LogoMarca
-            alt="Logo de Terraza Suculenta"
-            ancho={60}
-            className="size-9 ring-1 ring-ink/5 sm:size-10"
-          />
-          {/* En celulares el nombre va en dos líneas para dejar lugar a los botones */}
-          <span className="font-serif text-[15px] leading-[1.1] tracking-tight sm:text-lg sm:leading-normal">
-            Terraza
-            <br className="sm:hidden" /> Suculenta
-          </span>
-        </Link>
+    <header className="encabezado" data-sobre-foto={sobreFoto ? "" : undefined}>
+      <div className="pagina encabezado-fila">
+        <Marca inicio={inicio} />
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <Link href={`${inicio}#catalogo`} className={`${claseEnlace} md:block`}>
-            {t.nav.catalogo}
-          </Link>
-          <Link href={`${inicio}#como-comprar`} className={`${claseEnlace} md:block`}>
-            {t.nav.comoComprar}
-          </Link>
-          <Link href={`${inicio}#nosotros`} className={`${claseEnlace} lg:block`}>
-            {t.nav.nosotros}
-          </Link>
-          <Link href={`${inicio}#ideas`} className={`${claseEnlace} mr-1 lg:block`}>
-            {t.nav.ideas}
-          </Link>
-          <BotonIdioma idioma={idioma} ruta={ruta} etiqueta={t.nav.idioma} />
+        <nav aria-label={t.nav.principal} className="encabezado-enlaces">
+          {enlaces.map(([ancla, texto]) => (
+            <a key={ancla} href={seccion(ancla)}>
+              {texto}
+            </a>
+          ))}
+        </nav>
+
+        <div className="encabezado-lado">
+          <BotonIdioma idioma={idioma} ruta={ruta} t={t.nav} />
           <a
             href={INSTAGRAM_URL}
-            {...linkExterno}
-            aria-label={t.nav.instagram}
-            className="grid size-9 place-items-center rounded-full text-ink/70 transition hover:bg-sage/10 hover:text-sage-dark sm:size-10"
+            {...externo}
+            aria-label={t.nav.instagramAria}
+            className="encabezado-icono max-lg:hidden"
           >
             <InstagramIcon className="size-5" />
           </a>
+          <BotonPedido t={t.pedido} />
+          <button
+            type="button"
+            popoverTarget="menu"
+            aria-label={t.nav.menu}
+            className="encabezado-icono lg:hidden"
+          >
+            <Menu className="size-6" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div id="menu" popover="auto" className="menu">
+        <div className="pagina encabezado-fila">
+          <span className="marca-nombre">{t.nav.menu}</span>
+          <button
+            type="button"
+            popoverTarget="menu"
+            popoverTargetAction="hide"
+            aria-label={t.nav.cerrar}
+            className="encabezado-icono"
+          >
+            <X className="size-6" aria-hidden="true" />
+          </button>
+        </div>
+        <nav aria-label={t.nav.menu} className="pagina menu-enlaces">
+          {[...enlaces, ["nosotros", t.nav.nosotros], ["preguntas", t.nav.preguntas]].map(
+            ([ancla, texto]) => (
+              <a key={ancla} href={seccion(ancla)}>
+                {texto}
+              </a>
+            )
+          )}
+        </nav>
+        <div className="pagina menu-pie">
           <a
             href={linkWhatsApp(t.whatsapp.consulta)}
-            {...linkExterno}
+            {...externo}
             data-ubicacion="barra"
-            aria-label={t.nav.whatsapp}
-            className="grid size-9 place-items-center rounded-full bg-sage text-white shadow-sm transition hover:bg-sage-dark sm:size-10"
           >
             <WhatsAppIcon className="size-5" />
+            WhatsApp
+          </a>
+          <a href={INSTAGRAM_URL} {...externo}>
+            <InstagramIcon className="size-5" />
+            {t.nav.instagram}
           </a>
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

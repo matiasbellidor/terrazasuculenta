@@ -1,0 +1,361 @@
+/* ------------------------------------------------------------------ */
+/* Animación de entrada: la roseta florece (components/Intro.jsx)      */
+/*                                                                    */
+/* Es solo CSS: arranca con el primer pintado, antes de que React      */
+/* hidrate, y se oculta sola aunque JavaScript no cargue.              */
+/* <html data-intro> decide la versión: "corta" (ya la vio, o entra    */
+/* directo a una ficha) y "no" (terminó). Sin ese dato va la completa. */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Cuándo empieza a abrirse la portada y cuánto tarda. */
+  --intro-salida: 1.75s;
+  --intro-dura: 0.65s;
+  --intro-fin: calc(var(--intro-salida) + var(--intro-dura));
+}
+
+html[data-intro="corta"] {
+  --intro-salida: 0.3s;
+  --intro-dura: 0.5s;
+}
+
+html[data-intro="no"] {
+  --intro-salida: 0s;
+  --intro-dura: 0s;
+}
+
+.intro {
+  --roseta: min(72vw, 44vh, 27rem);
+  --escala-logo: 0.13;
+  --viaje: cubic-bezier(0.62, 0, 0.2, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: var(--color-cal);
+  animation: intro-fin 1ms linear var(--intro-fin) forwards;
+}
+
+/* Cuántas veces entra el logo en la flor, sea cual sea la pantalla. */
+@supports (scale: tan(atan2(1px, 1rem))) {
+  .intro {
+    --escala-logo: tan(atan2(var(--logo), var(--roseta)));
+  }
+}
+
+html[data-intro="no"] .intro,
+.intro:empty {
+  display: none;
+}
+
+/* Fondo: al final se le abre un pétalo en el centro y deja ver la portada, que ya está lista atrás.
+   Son dos telones para que el pétalo tenga un borde verde. */
+.intro-telon {
+  position: absolute;
+  inset: 0;
+  background: var(--color-sombra);
+  animation: intro-abrir calc(var(--intro-dura) - 0.08s) cubic-bezier(0.5, 0, 0.72, 0.72)
+    var(--intro-salida) forwards;
+}
+
+.intro-telon-atras {
+  background: var(--color-hoja);
+  animation-delay: calc(var(--intro-salida) + 0.08s);
+}
+
+/* La capa del viaje mide lo mismo que la pantalla: sus porcentajes llevan la flor justo al logo. */
+.intro-viaje {
+  position: absolute;
+  inset: 0;
+  animation: intro-viaje var(--intro-dura) var(--viaje) var(--intro-salida) both;
+}
+
+.intro-flor {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: var(--roseta);
+  height: var(--roseta);
+  margin: calc(var(--roseta) / -2) 0 0 calc(var(--roseta) / -2);
+  animation:
+    intro-achicar var(--intro-dura) var(--viaje) var(--intro-salida) both,
+    intro-florecer 1.75s linear both;
+}
+
+/* Pétalos. --o es el orden de apertura: 0 a 3 son el pimpollo.
+   Los trazos llevan una sola clase porque <use> copia el dibujo fuera de .petalo. */
+.petalo,
+.petalo svg {
+  position: absolute;
+}
+
+.petalo svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: inherit;
+  fill: var(--color-sombra);
+  stroke: #e6eddf;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.petalo-grabado {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-opacity: 0.55;
+}
+
+.petalo-doblez {
+  stroke-width: 3.6;
+  stroke-opacity: 0.9;
+}
+
+.intro .petalo {
+  animation: petalo-abrir 0.56s var(--asoma) calc(0.2s + (var(--o) - 4) * 22ms) both;
+}
+
+.intro .petalo-1 {
+  animation-duration: 0.3s;
+  animation-delay: calc(var(--o) * 30ms);
+}
+
+/* Primero se ve el dibujo en línea y enseguida el color sube desde la base. */
+.intro .petalo-color {
+  animation: petalo-tenir 0.46s cubic-bezier(0.3, 0.6, 0.35, 1) calc(0.42s + (var(--o) - 4) * 22ms) both;
+}
+
+.intro .petalo-1 .petalo-color {
+  animation-delay: calc(0.1s + var(--o) * 30ms);
+}
+
+/* El nombre sube letra por letra desde atrás de una máscara. */
+.intro-nombre {
+  position: absolute;
+  top: calc(42% + var(--roseta) / 2 + 1rem);
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0.12em 0 0.2em;
+  font-family: var(--font-titulo);
+  font-size: clamp(2rem, 9.6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: pre;
+}
+
+.intro-nombre span {
+  display: inline-block;
+  white-space: pre;
+  animation: intro-letra 0.42s var(--asoma) calc(0.8s + var(--l) * 17ms) both;
+}
+
+/* El logo del encabezado aparece cuando la flor llega a su lugar. */
+html:is([data-intro="completa"], [data-intro="corta"]) .logo-roseta {
+  animation: intro-llegar 0.14s linear calc(var(--intro-fin) - 0.13s) both;
+}
+
+/* Versión corta: la flor abre de una y ya se va al logo. */
+html[data-intro="corta"] .intro .petalo {
+  animation-duration: 0.36s;
+  animation-delay: calc(var(--o) * 3ms);
+}
+
+html[data-intro="corta"] .intro .petalo-color {
+  animation-duration: 0.24s;
+  animation-delay: calc(var(--o) * 4ms);
+}
+
+html[data-intro="corta"] .intro-nombre {
+  display: none;
+}
+
+html[data-intro="corta"] .intro-flor {
+  animation: intro-achicar var(--intro-dura) var(--viaje) var(--intro-salida) both;
+}
+
+/* Con "reducir movimiento": la marca ya armada y un fundido corto. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-intro="no"]) {
+    --intro-salida: 0.7s;
+    --intro-dura: 0.3s;
+  }
+
+  html[data-intro="corta"] {
+    --intro-salida: 0.4s;
+    --intro-dura: 0.25s;
+  }
+
+  .intro {
+    animation:
+      intro-fundido var(--intro-dura) ease var(--intro-salida) forwards,
+      intro-fin 1ms linear var(--intro-fin) forwards;
+  }
+
+  .intro *,
+  .logo-roseta {
+    animation: none !important;
+  }
+
+  html[data-intro="corta"] .intro-nombre {
+    display: block;
+  }
+}
+
+/* Oculta de punta a punta: por redondeo, la animación puede terminar en 0,9999 y no llegar al "to". */
+@keyframes intro-fin {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-fundido {
+  to {
+    opacity: 0;
+  }
+}
+
+/* La cámara se aleja mientras la flor abre, y al final toda la flor respira una vez. */
+@keyframes intro-florecer {
+  from {
+    rotate: -26deg;
+    scale: 2.4;
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.25, 1);
+  }
+  76% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  85% {
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  92.5% {
+    scale: 1.045;
+    animation-timing-function: ease-in-out;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes petalo-abrir {
+  from {
+    opacity: 0;
+    transform: rotate(-34deg) scale(0.12);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes petalo-tenir {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-letra {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes intro-viaje {
+  to {
+    transform: translate(
+      calc((100% - min(100% - 2 * var(--borde), var(--ancho-pagina))) / 2 + var(--logo) / 2 - 50%),
+      calc(var(--encabezado) / 2 - 42%)
+    );
+  }
+}
+
+@keyframes intro-achicar {
+  to {
+    transform: scale(var(--escala-logo));
+  }
+}
+
+@keyframes intro-llegar {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* La abertura es un pétalo de echeveria inclinado hacia el logo. Los dos polígonos llevan la misma
+   cantidad de puntos: el navegador los interpola uno a uno. El final cubre cualquier pantalla. */
+@keyframes intro-abrir {
+  from {
+    clip-path: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%,
+      50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%,
+      50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%,
+      50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%,
+      50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%,
+      50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%,
+      50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%, 50% 42%
+    );
+  }
+  to {
+    clip-path: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      calc(50% + 49vmax) calc(42% + 84vmax), calc(50% + 41vmax) calc(42% + 88vmax),
+      calc(50% + 33vmax) calc(42% + 90vmax), calc(50% + 23vmax) calc(42% + 90vmax),
+      calc(50% + 15vmax) calc(42% + 89vmax), calc(50% + 6vmax) calc(42% + 88vmax),
+      calc(50% - 3vmax) calc(42% + 86vmax), calc(50% - 12vmax) calc(42% + 83vmax),
+      calc(50% - 21vmax) calc(42% + 79vmax), calc(50% - 28vmax) calc(42% + 75vmax),
+      calc(50% - 35vmax) calc(42% + 71vmax), calc(50% - 44vmax) calc(42% + 66vmax),
+      calc(50% - 51vmax) calc(42% + 61vmax), calc(50% - 57vmax) calc(42% + 55vmax),
+      calc(50% - 64vmax) calc(42% + 47vmax), calc(50% - 70vmax) calc(42% + 41vmax),
+      calc(50% - 75vmax) calc(42% + 34vmax), calc(50% - 79vmax) calc(42% + 26vmax),
+      calc(50% - 82vmax) calc(42% + 17vmax), calc(50% - 84vmax) calc(42% + 7vmax),
+      calc(50% - 86vmax) calc(42% + 0vmax), calc(50% - 87vmax) calc(42% - 9vmax),
+      calc(50% - 85vmax) calc(42% - 18vmax), calc(50% - 80vmax) calc(42% - 26vmax),
+      calc(50% - 75vmax) calc(42% - 33vmax), calc(50% - 70vmax) calc(42% - 41vmax),
+      calc(50% - 64vmax) calc(42% - 47vmax), calc(50% - 57vmax) calc(42% - 53vmax),
+      calc(50% - 50vmax) calc(42% - 60vmax), calc(50% - 45vmax) calc(42% - 67vmax),
+      calc(50% - 44vmax) calc(42% - 76vmax), calc(50% - 36vmax) calc(42% - 72vmax),
+      calc(50% - 27vmax) calc(42% - 74vmax), calc(50% - 19vmax) calc(42% - 78vmax),
+      calc(50% - 10vmax) calc(42% - 81vmax), calc(50% - 3vmax) calc(42% - 82vmax),
+      calc(50% + 7vmax) calc(42% - 80vmax), calc(50% + 16vmax) calc(42% - 81vmax),
+      calc(50% + 25vmax) calc(42% - 81vmax), calc(50% + 34vmax) calc(42% - 80vmax),
+      calc(50% + 42vmax) calc(42% - 76vmax), calc(50% + 50vmax) calc(42% - 71vmax),
+      calc(50% + 57vmax) calc(42% - 65vmax), calc(50% + 62vmax) calc(42% - 57vmax),
+      calc(50% + 65vmax) calc(42% - 49vmax), calc(50% + 68vmax) calc(42% - 41vmax),
+      calc(50% + 71vmax) calc(42% - 33vmax), calc(50% + 75vmax) calc(42% - 24vmax),
+      calc(50% + 77vmax) calc(42% - 16vmax), calc(50% + 79vmax) calc(42% - 7vmax),
+      calc(50% + 79vmax) calc(42% + 3vmax), calc(50% + 79vmax) calc(42% + 11vmax),
+      calc(50% + 79vmax) calc(42% + 19vmax), calc(50% + 78vmax) calc(42% + 29vmax),
+      calc(50% + 76vmax) calc(42% + 39vmax), calc(50% + 74vmax) calc(42% + 48vmax),
+      calc(50% + 71vmax) calc(42% + 56vmax), calc(50% + 67vmax) calc(42% + 64vmax),
+      calc(50% + 62vmax) calc(42% + 72vmax), calc(50% + 56vmax) calc(42% + 79vmax),
+      calc(50% + 49vmax) calc(42% + 84vmax)
+    );
+  }
+}

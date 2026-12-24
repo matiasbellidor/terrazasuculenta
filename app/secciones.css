@@ -1,0 +1,1571 @@
+/* Secciones de la portada, en el orden en que aparecen. */
+
+/* ------------------------------ Portada ---------------------------- */
+/* Foto a pleno sol y una sombra que cae en diagonal: el texto vive en la sombra. */
+.portada {
+  /* Alto de foto libre arriba del texto: en pantallas bajas cede para que se vea el botón. */
+  --cielo: clamp(17rem, 100svh - 27rem, 26rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(100svh, 54rem);
+  overflow: clip;
+  isolation: isolate;
+  background: var(--color-sombra);
+  color: var(--color-cal);
+}
+
+.portada :focus-visible {
+  outline-color: var(--color-brote);
+}
+
+.portada-fondo {
+  display: none;
+}
+
+.portada-foto {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -2;
+  height: 64%;
+  overflow: clip;
+}
+
+.portada-foto img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+}
+
+/* Arriba, la sombra del toldo: ahí se lee el encabezado. */
+.portada-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9rem;
+  background: linear-gradient(
+    rgb(20 35 27 / 0.82),
+    rgb(20 35 27 / 0.6) 45%,
+    transparent
+  );
+}
+
+.portada-texto {
+  position: relative;
+  padding-top: var(--cielo);
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+/* El borde de la sombra pasa siempre justo por encima del titular; la segunda capa es la penumbra. */
+.portada-sombra {
+  --sobre: 5rem;
+  position: absolute;
+  inset: calc(var(--cielo) - var(--sobre)) calc(50% - 50vw) 0;
+  z-index: -1;
+}
+
+.portada-sombra::before,
+.portada-sombra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(20 35 27 / 0.82) 4rem, var(--color-sombra) 13rem);
+  clip-path: polygon(0 0, 100% 4.25rem, 100% 100%, 0 100%);
+}
+
+.portada-sombra::before {
+  opacity: 0.35;
+  transform: translateY(-0.5rem);
+}
+
+.portada-texto h1 {
+  font-size: var(--text-portada);
+  line-height: var(--text-portada--line-height);
+  letter-spacing: -0.022em;
+  word-spacing: 0.05em;
+  text-wrap: nowrap;
+}
+
+.portada-texto p {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  font-size: var(--text-guia);
+  line-height: var(--text-guia--line-height);
+}
+
+.portada-botones {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.portada-credito {
+  position: absolute;
+  top: calc(var(--cielo) - 3.5rem);
+  right: calc(var(--borde) * -1);
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem var(--borde);
+  background: rgb(20 35 27 / 0.84);
+  font-size: var(--text-nota);
+  font-weight: 500;
+  text-underline-offset: 0.3em;
+}
+
+.portada-credito:hover {
+  text-decoration-line: underline;
+}
+
+@media (min-width: 40rem) {
+  .portada {
+    --cielo: clamp(17rem, 100svh - 27rem, 38rem);
+    min-height: min(100svh, 68rem);
+  }
+
+  .portada-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .portada {
+    min-height: clamp(38rem, 100svh - 3rem, 58rem);
+  }
+
+  .portada-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px);
+    transform: scale(1.12);
+  }
+
+  .portada-foto {
+    inset: 0 0 0 auto;
+    width: 64%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+
+  .portada-foto img {
+    height: 108%;
+  }
+
+  .portada-foto::after {
+    height: 7rem;
+    background: linear-gradient(rgb(20 35 27 / 0.62), transparent);
+  }
+
+  .portada-texto {
+    position: static;
+    padding-block: calc(var(--encabezado) + 2rem) clamp(3rem, 8vh, 6rem);
+  }
+
+  .portada-sombra {
+    inset: 0;
+  }
+
+  .portada-sombra::before,
+  .portada-sombra::after {
+    background: linear-gradient(to right, rgb(20 35 27 / 0.94) 20%, rgb(20 35 27 / 0.82) 55%);
+    clip-path: polygon(0 0, 63% 0, 51% 100%, 0 100%);
+  }
+
+  .portada-sombra::before {
+    transform: translateX(0.625rem);
+  }
+
+  .portada-texto h1 {
+    font-size: clamp(4rem, 7.1vw, 7.25rem);
+  }
+
+  .portada-texto p {
+    max-width: 31ch;
+    margin-top: 2rem;
+  }
+
+  .portada-botones {
+    margin-top: 2.25rem;
+  }
+
+  .portada-credito {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    padding-inline: 1.5rem var(--borde);
+  }
+}
+
+@media (min-width: 80rem) {
+  .portada-sombra::before,
+  .portada-sombra::after {
+    clip-path: polygon(0 0, 59% 0, 43% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Las líneas suben cuando la intro termina de abrir la foto. */
+  .portada .linea > span {
+    animation: linea-sube 0.95s var(--asoma) max(0s, var(--intro-fin) - 0.35s) both;
+  }
+
+  .portada .linea:nth-child(2) > span {
+    animation-delay: max(0.08s, var(--intro-fin) - 0.27s);
+  }
+
+  .portada .linea:nth-child(3) > span {
+    animation-delay: max(0.16s, var(--intro-fin) - 0.19s);
+  }
+
+  /* Al bajar, la foto se mueve apenas más lento que la página. */
+  @supports (animation-timeline: scroll()) {
+    .portada-foto img {
+      animation: portada-hondo linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes linea-sube {
+  from {
+    transform: translateY(130%);
+  }
+}
+
+@keyframes portada-hondo {
+  from {
+    transform: translateY(-3%);
+  }
+  to {
+    transform: translateY(3.5%);
+  }
+}
+
+/* ------------------------------ Catálogo --------------------------- */
+.catalogo {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--aire);
+}
+
+.catalogo-lista {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.catalogo-lista > li {
+  /* En el celular cada tarjeta va de borde a borde. */
+  margin-inline: calc(50% - 50vw);
+}
+
+/* Cuando entran todas, miden lo mismo que la más larga. En el celular la separación crece con la pantalla:
+   así la última a la vista queda cortada por el borde y se nota que la fila sigue. */
+.filtros {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: clamp(0.625rem, 15vw - 2.375rem, 1.75rem);
+  margin-top: 1.75rem;
+  margin-inline: calc(var(--borde) * -1);
+  padding-inline: var(--borde);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.filtros button {
+  min-height: 3rem;
+  box-shadow: inset 0 -1px var(--color-linea);
+  color: var(--color-tinta-suave);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.filtros button:hover {
+  color: var(--color-tinta);
+}
+
+.filtros button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--color-hoja);
+  color: var(--color-tinta);
+  font-weight: 700;
+}
+
+.filtros button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Tarjeta: superficie blanca con la foto al ras. Todo su espacio abre el detalle, salvo los botones. */
+.tarjeta {
+  position: relative;
+  display: grid;
+  height: 100%;
+  background: var(--color-blanco);
+}
+
+.tarjeta h3 {
+  font-size: var(--text-nombre);
+  line-height: var(--text-nombre--line-height);
+}
+
+.tarjeta h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tarjeta h3 a:focus-visible {
+  outline: none;
+}
+
+.tarjeta h3 a:focus-visible::after {
+  outline: 3px solid var(--color-hoja);
+  outline-offset: -3px;
+}
+
+.tarjeta .marco {
+  border-radius: 0;
+}
+
+.tarjeta-segundo {
+  margin-top: 0.25rem;
+  color: var(--color-tinta-suave);
+  font-size: var(--text-nota);
+  line-height: var(--text-nota--line-height);
+}
+
+.tarjeta-descripcion {
+  max-width: 42ch;
+  margin-top: 1rem;
+}
+
+.tarjeta .precio {
+  margin-top: 0.625rem;
+}
+
+.tarjeta .pistas {
+  margin-top: 0.75rem;
+}
+
+.tarjeta-datos {
+  padding: 1rem var(--borde) 0 1rem;
+}
+
+.tarjeta-acciones {
+  position: relative;
+  container-type: inline-size;
+  margin: 1rem var(--borde) 1.25rem;
+}
+
+@media (max-width: 39.99rem) {
+  .tarjeta-descripcion {
+    display: none;
+  }
+
+  /* Plantas: foto a un lado y datos al otro, para compararlas de un vistazo. */
+  li:not([data-forma="banda"]) > .tarjeta {
+    grid-template: auto auto / 42% minmax(0, 1fr);
+  }
+
+  li:not([data-forma="banda"]) .tarjeta-acciones {
+    grid-column: 1 / -1;
+  }
+
+  /* Bandas: la foto manda. */
+  li[data-forma="banda"] .tarjeta-foto {
+    aspect-ratio: 1 / 1;
+  }
+
+  li[data-forma="banda"] .tarjeta-datos {
+    padding: 1.25rem var(--borde) 0;
+  }
+
+  li[data-forma="banda"] h3 {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .filtros {
+    gap: 1rem;
+    width: max-content;
+    max-width: calc(100% + 2 * var(--borde));
+  }
+
+  .catalogo-lista {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .catalogo-lista > li {
+    grid-column: span 6;
+    margin-inline: 0;
+  }
+
+  .tarjeta {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .tarjeta-foto {
+    aspect-ratio: 5 / 6;
+  }
+
+  .tarjeta-datos {
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .tarjeta-acciones {
+    margin: 1.25rem;
+  }
+
+  /* Banda: la foto sale por un borde de la pantalla y los datos quedan al lado. */
+  .catalogo-lista > li[data-forma="banda"] {
+    --salida: calc(50vw - 50%);
+    grid-column: 1 / -1;
+    margin-left: calc(var(--salida) * -1);
+  }
+
+  /* El ancho de la foto sigue su proporción: así una foto vertical no se amplía de más. */
+  li[data-forma="banda"] > .tarjeta {
+    --alto-foto: clamp(24rem, 46vw, 40rem);
+    --ancho-foto: min(54%, var(--alto-foto) * var(--razon) * 1.08);
+    grid-template: 1fr auto auto 1fr / var(--ancho-foto) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 5vw, 5.5rem);
+  }
+
+  li[data-forma="banda"] .tarjeta-foto {
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: var(--alto-foto);
+  }
+
+  li[data-forma="banda"] .tarjeta-datos {
+    grid-row: 2;
+    padding: 1.5rem 2rem 0 0;
+  }
+
+  li[data-forma="banda"] .tarjeta-acciones {
+    grid-row: 3;
+    max-width: 28rem;
+    margin: 1.75rem 0 1.5rem;
+  }
+
+  li[data-forma="banda"] h3 {
+    font-size: clamp(2.25rem, 1rem + 3.4vw, 4.25rem);
+    line-height: 1;
+  }
+
+  li[data-forma="banda"] .tarjeta-segundo {
+    margin-top: 0.625rem;
+    font-size: var(--text-guia);
+  }
+
+  li[data-forma="banda"] .precio {
+    margin-top: 1.5rem;
+    font-size: clamp(2rem, 1.4rem + 1.2vw, 2.75rem);
+  }
+
+  .catalogo-lista > li[data-espejo] {
+    margin-right: calc(var(--salida) * -1);
+    margin-left: 0;
+  }
+
+  li[data-espejo] > .tarjeta {
+    grid-template-columns: minmax(0, 1fr) var(--ancho-foto);
+  }
+
+  li[data-espejo] .tarjeta-foto {
+    grid-column: 2;
+  }
+
+  li[data-espejo] :is(.tarjeta-datos, .tarjeta-acciones) {
+    grid-column: 1;
+    margin-left: clamp(1.5rem, 5vw, 5.5rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .catalogo-lista {
+    column-gap: 1.25rem;
+    row-gap: 4rem;
+  }
+
+  .catalogo-lista > li[data-forma="columna"] {
+    grid-column: span 3;
+    margin-bottom: 3.5rem;
+  }
+
+  /* Una de cada dos baja un escalón: el renglón no queda como una grilla pareja. */
+  .catalogo-lista > li[data-forma="columna"][data-baja] {
+    margin-block: 3.5rem 0;
+  }
+
+  /* Media: dos plantas filtradas, cada una con la foto al lado de los datos. */
+  li[data-forma="media"] > .tarjeta {
+    grid-template: 1fr auto / minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  li[data-forma="media"] .tarjeta-foto {
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+    min-height: 28rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalogo-lista[data-turno="impar"] > li {
+    animation: filtro-impar 0.45s var(--asoma);
+  }
+
+  .catalogo-lista[data-turno="par"] > li {
+    animation: filtro-par 0.45s var(--asoma);
+  }
+}
+
+/* Dos nombres para el mismo movimiento: así vuelve a correr en cada cambio de filtro. */
+@keyframes filtro-impar {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes filtro-par {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------ Historia --------------------------- */
+/* Tres fotos en secuencia. --p es cuánto se avanzó (0 a 1); sin escena vale 1. */
+.historia {
+  --p: 1;
+  overflow: clip;
+  padding-bottom: calc(var(--aire) + var(--caida));
+}
+
+.historia-escena {
+  display: grid;
+  gap: 3rem;
+}
+
+.historia-paso {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.historia .marco {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+.historia-frase {
+  max-width: 17em;
+  padding-inline: var(--borde);
+  font-family: var(--font-titulo);
+  font-size: var(--text-frase);
+  line-height: var(--text-frase--line-height);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* Las fotos alternan de borde: el recorrido va y viene como el zigzag de la alfombra. */
+.historia-paso:nth-child(2) .marco {
+  margin-left: 18vw;
+}
+
+.historia-paso:nth-child(3) .marco {
+  margin-right: 18vw;
+}
+
+.historia-cierre {
+  display: grid;
+  gap: 1rem;
+  padding-inline: var(--borde);
+  font-size: var(--text-guia);
+  font-weight: 600;
+}
+
+/* Guarda de la alfombra de yute, que se completa a medida que avanza la historia. */
+.zigzag {
+  position: relative;
+  height: 20px;
+  mask: var(--zigzag) repeat-x left center;
+  background: var(--color-linea);
+}
+
+.zigzag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-hoja);
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+}
+
+@media (min-width: 40rem) {
+  .historia-paso {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+  }
+
+  .historia-paso:nth-child(2) {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .historia-paso:nth-child(2) .marco {
+    order: 1;
+  }
+
+  .historia-paso:nth-child(n) .marco {
+    margin-inline: 0;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  html[data-js] .historia:not([data-quieta]) {
+    --p: 0;
+    /* Avance de cada cambio de foto. */
+    --a: clamp(0, (var(--p) - 0.1) / 0.34, 1);
+    --b: clamp(0, (var(--p) - 0.54) / 0.34, 1);
+    height: 250vh;
+    padding-bottom: 0;
+    overflow: visible;
+
+    .historia-escena {
+      position: sticky;
+      top: 0;
+      grid-template: "foto frase" 1fr "foto cierre" auto / 50vw minmax(0, 1fr);
+      gap: 0 clamp(2rem, 6vw, 7rem);
+      height: 100vh;
+      min-height: 34rem;
+      padding-block: clamp(4rem, 11vh, 8rem);
+      overflow: clip;
+    }
+
+    .historia-paso {
+      display: contents;
+    }
+
+    .marco,
+    .historia-paso::before {
+      grid-area: foto;
+      order: 0;
+      margin: 0;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .historia-frase {
+      grid-area: frase;
+      align-self: center;
+      max-width: 11em;
+      padding: 0 var(--borde) 0 0;
+      font-size: clamp(2.5rem, 4.3vw, 4.75rem);
+      line-height: 1.04;
+    }
+
+    .historia-cierre {
+      grid-area: cierre;
+      padding-left: 0;
+    }
+
+    /* La foto nueva entra detrás de una sombra que barre en diagonal, como en la portada. */
+    .historia-paso:nth-child(2) {
+      --t: var(--a);
+    }
+
+    .historia-paso:nth-child(3) {
+      --t: var(--b);
+    }
+
+    .historia-paso:nth-child(n + 2) {
+      --x: calc((1 - var(--t)) * 118% - 18%);
+      --sombra: calc(clamp(0, var(--t) * 5, 1) * 20%);
+    }
+
+    .historia-paso:nth-child(n + 2)::before {
+      content: "";
+      background: rgb(20 35 27 / 0.55);
+      clip-path: polygon(
+        calc(var(--x) + 18% - var(--sombra)) 0,
+        120% 0,
+        120% 100%,
+        calc(var(--x) - var(--sombra)) 100%
+      );
+    }
+
+    .historia-paso:nth-child(n + 2) .marco {
+      clip-path: polygon(calc(var(--x) + 18%) 0, 120% 0, 120% 100%, var(--x) 100%);
+    }
+
+    .historia-paso:nth-child(n + 2) .marco::after {
+      display: none;
+    }
+
+    .historia-paso:nth-child(n + 2) .marco img {
+      transform: scale(calc(1.1 - 0.1 * var(--t)));
+      transition: none;
+    }
+
+    /* Una frase sale antes de que entre la otra. */
+    .historia-frase {
+      --entra: 1;
+      --sale: 0;
+      opacity: calc(var(--entra) - var(--sale));
+      transform: translateY(calc((1 - var(--entra)) * 1.2em - var(--sale) * 0.8em));
+    }
+
+    .historia-paso:nth-child(1) .historia-frase {
+      --sale: clamp(0, (var(--a) - 0.1) * 2.6, 1);
+    }
+
+    .historia-paso:nth-child(2) .historia-frase {
+      --entra: clamp(0, (var(--a) - 0.5) * 2.4, 1);
+      --sale: clamp(0, (var(--b) - 0.1) * 2.6, 1);
+    }
+
+    .historia-paso:nth-child(3) .historia-frase {
+      --entra: clamp(0, (var(--b) - 0.5) * 2.4, 1);
+    }
+  }
+}
+
+/* ------------------------------ Regalos ---------------------------- */
+/* La sombra entra en diagonal y la foto queda mitad al sol, mitad a la sombra. */
+.regalos {
+  padding-block: calc(var(--caida) + clamp(2.5rem, 5vw, 5rem)) var(--aire);
+}
+
+.regalos-grilla {
+  display: grid;
+  gap: 2rem;
+}
+
+.regalos-titulo {
+  font-size: clamp(3.25rem, 15.5vw, 5.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.022em;
+  word-spacing: 0.05em;
+}
+
+.regalos-foto {
+  aspect-ratio: 1 / 1;
+  margin-inline: calc(50% - 50vw);
+  border-radius: 0;
+}
+
+.regalos-datos > p {
+  max-width: 44ch;
+  font-size: var(--text-guia);
+  line-height: var(--text-guia--line-height);
+}
+
+.regalos-opciones {
+  margin-block: 1.5rem 2rem;
+}
+
+.regalos-opciones li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid rgb(238 241 236 / 0.22);
+}
+
+.regalos-opciones li:last-child {
+  border-bottom: 1px solid rgb(238 241 236 / 0.22);
+}
+
+.regalos-opciones a {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 500;
+  text-underline-offset: 0.3em;
+}
+
+.regalos-opciones a:hover > span:first-child {
+  text-decoration-line: underline;
+}
+
+.regalos-opciones .precio {
+  color: var(--color-cal);
+}
+
+.regalos-opciones .control {
+  flex: none;
+  min-width: 7.25rem;
+}
+
+.regalos-opciones .boton {
+  min-height: 3rem;
+  padding-inline: 1rem;
+}
+
+.regalos-opciones .control[data-lleno] .boton {
+  padding-inline: 0;
+}
+
+@media (max-width: 39.99rem) {
+  .regalos-datos > .boton {
+    width: 100%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .regalos-grilla {
+    grid-template: auto 1fr / minmax(0, 1fr) min(42vw, 42rem);
+    column-gap: clamp(2rem, 6vw, 7rem);
+    row-gap: 2.5rem;
+  }
+
+  .regalos-titulo {
+    align-self: end;
+    font-size: clamp(4.5rem, 8.4vw, 9rem);
+  }
+
+  .regalos-foto {
+    grid-area: 1 / 2 / -1 / -1;
+    place-self: start stretch;
+    aspect-ratio: 4 / 5;
+    margin: calc(var(--caida) * -1 - 2rem) calc(var(--margen) * -1) 0 0;
+  }
+
+  .regalos-datos {
+    max-width: 34rem;
+  }
+}
+
+/* ------------------------------ Arreglos --------------------------- */
+.arreglos {
+  padding-top: var(--aire);
+}
+
+.arreglos-grilla {
+  display: grid;
+  gap: 2rem;
+}
+
+.arreglos-texto .boton {
+  margin-top: 1.5rem;
+}
+
+.arreglos-fotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.arreglos-fotos[data-cantidad="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.arreglos-fotos .marco {
+  aspect-ratio: 4 / 5;
+}
+
+/* Macetas a distinta altura, como en la terraza. */
+.arreglos-fotos li:nth-child(even) {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .arreglos-grilla {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: end;
+    column-gap: clamp(2rem, 6vw, 7rem);
+  }
+
+  .arreglos-fotos {
+    gap: 1.25rem;
+  }
+
+  .arreglos-fotos[data-cantidad="1"] .marco {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+/* ------------------------------- Galería --------------------------- */
+.galeria {
+  padding-block: var(--aire);
+}
+
+.galeria-cabeza {
+  display: grid;
+  gap: 0.5rem 2rem;
+}
+
+.galeria-ventana {
+  margin-top: 2rem;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.galeria-ventana:active {
+  cursor: grabbing;
+}
+
+.galeria-tira {
+  display: flex;
+}
+
+.galeria-tira li {
+  flex: none;
+  /* El aire va adentro de cada foto: así la vuelta no tiene costura. */
+  padding-right: 0.75rem;
+}
+
+.galeria-foto {
+  width: auto;
+  height: 18rem;
+  aspect-ratio: var(--razon);
+}
+
+.galeria-controles {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.galeria-controles button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--color-borde);
+  color: var(--color-hoja);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.galeria-controles button:active {
+  background: var(--color-hoja);
+  color: var(--color-blanco);
+}
+
+@media (hover: hover) {
+  .galeria-controles button:hover {
+    background: var(--color-hoja);
+    box-shadow: none;
+    color: var(--color-blanco);
+  }
+}
+
+/* Sin JavaScript la tira se recorre con el dedo o la barra. */
+html:not([data-js]) .galeria-ventana {
+  overflow-x: auto;
+}
+
+@media (min-width: 64rem) {
+  .galeria-cabeza {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .galeria-ventana {
+    margin-top: 3rem;
+  }
+
+  .galeria-tira li {
+    padding-right: 1.25rem;
+  }
+
+  .galeria-foto {
+    height: 27rem;
+  }
+}
+
+/* --------------------------- Cómo comprar -------------------------- */
+.como-comprar {
+  padding-top: var(--aire);
+  background: var(--color-blanco);
+}
+
+.pasos {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.pasos li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+.paso-emoji {
+  grid-row: 1 / 3;
+  /* El dibujo trae aire a los costados: así queda a plomo con el texto. */
+  margin-left: -0.12em;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.pasos h3 {
+  font-size: var(--text-nombre);
+  line-height: var(--text-nombre--line-height);
+}
+
+.pasos p {
+  max-width: 34ch;
+  margin-top: 0.375rem;
+}
+
+@media (min-width: 48rem) {
+  /* Un solo renglón: la guarda de la alfombra une los tres pasos y sigue de largo. */
+  .pasos {
+    position: relative;
+    grid-template-columns: 3fr 4fr 4fr;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .pasos::before {
+    content: "";
+    position: absolute;
+    top: 1.375rem;
+    left: 0;
+    width: calc(100% + var(--margen));
+    height: 20px;
+    mask: var(--zigzag) repeat-x left center;
+    background: var(--color-hoja);
+  }
+
+  .pasos li {
+    position: relative;
+    display: block;
+  }
+
+  .paso-emoji {
+    display: block;
+    width: fit-content;
+    padding-right: 1.25rem;
+    background: var(--color-blanco);
+    font-size: 3.25rem;
+    line-height: 1.2;
+  }
+
+  .pasos li:not(:first-child) .paso-emoji {
+    margin-left: -1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .pasos h3 {
+    margin-block: 1.25rem 0.625rem;
+    font-size: 2rem;
+  }
+}
+
+/* ------------------------------ Preguntas -------------------------- */
+.preguntas {
+  padding-block: var(--aire) calc(var(--aire) + var(--caida));
+  background: var(--color-blanco);
+}
+
+.preguntas-grilla {
+  display: grid;
+  gap: 2rem;
+}
+
+.preguntas-lista {
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.preguntas-lista details {
+  border-top: 1px solid var(--color-linea);
+}
+
+.preguntas-lista summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding-block: 0.875rem;
+  font-size: var(--text-guia);
+  font-weight: 600;
+  line-height: 1.3;
+  list-style: none;
+}
+
+.preguntas-lista summary::-webkit-details-marker {
+  display: none;
+}
+
+.preguntas-lista summary svg {
+  flex: none;
+  color: var(--color-hoja);
+  transition: rotate 0.35s var(--asoma);
+}
+
+.preguntas-lista [open] summary svg {
+  rotate: 45deg;
+}
+
+.preguntas-lista details > p {
+  max-width: 58ch;
+  padding-bottom: 1.5rem;
+}
+
+@media (hover: hover) {
+  .preguntas-lista summary:hover {
+    color: var(--color-hoja);
+  }
+}
+
+@media (min-width: 64rem) {
+  .preguntas-grilla {
+    grid-template: auto 1fr / minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.25rem clamp(2rem, 6vw, 7rem);
+  }
+
+  .preguntas-lista {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .preguntas-lista summary {
+    min-height: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preguntas-lista [open] > p {
+    animation: respuesta 0.4s var(--asoma);
+  }
+}
+
+@keyframes respuesta {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* --------------------------- Ficha de planta ----------------------- */
+.ficha {
+  padding-top: var(--encabezado);
+}
+
+.ficha-foto {
+  /* Cuadrada, y en pantallas bajas cede para que entren el precio y el botón. */
+  height: min(100vw, 46svh);
+  border-radius: 0;
+}
+
+.ficha-datos {
+  padding: 0.75rem var(--borde) 0;
+}
+
+.migas {
+  display: flex;
+  align-items: center;
+  color: var(--color-tinta-suave);
+  font-size: var(--text-nota);
+}
+
+.migas li {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* La página actual se corta con puntos suspensivos si no entra: el título de abajo la repite entera. */
+.migas [aria-current] {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.migas li + li::before {
+  content: "/" / "";
+  padding-inline: 0.5rem;
+}
+
+.migas a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-linea);
+  text-underline-offset: 0.3em;
+}
+
+.migas a:hover {
+  text-decoration-color: currentColor;
+}
+
+.ficha h1 {
+  margin-top: 0.5rem;
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+}
+
+.ficha-datos .tarjeta-segundo {
+  margin-top: 0.625rem;
+  font-size: var(--text-guia);
+}
+
+.ficha-datos > .precio {
+  margin-top: 1.25rem;
+  font-size: 2.5rem;
+}
+
+.ficha-acciones {
+  container-type: inline-size;
+  max-width: 30rem;
+  margin-block: 1.5rem;
+}
+
+.ficha-descripcion {
+  max-width: 48ch;
+  margin-top: 2rem;
+  font-size: var(--text-guia);
+  line-height: var(--text-guia--line-height);
+}
+
+.ficha-datos h2 {
+  margin-top: 2.5rem;
+  font-size: var(--text-frase);
+  line-height: var(--text-frase--line-height);
+}
+
+.ficha-datos .cuidados {
+  margin-top: 1rem;
+}
+
+@media (min-width: 64rem) {
+  .ficha-planta {
+    display: grid;
+    grid-template-columns: 46vw minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 6vw, 7rem);
+  }
+
+  /* La foto acompaña mientras se leen los datos. */
+  .ficha-foto {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: clamp(32rem, 100vh - var(--encabezado), 52rem);
+  }
+
+  .ficha-datos {
+    max-width: calc(38rem + var(--margen));
+    padding: 1.5rem var(--margen) 0 0;
+  }
+
+  .ficha h1 {
+    margin-top: 1.5rem;
+  }
+
+  .ficha-datos .cuidados {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+  }
+}
+
+/* Las demás plantas: renglones para comparar en el celular, una fila de fotos en pantallas anchas. */
+.otras {
+  padding-block: var(--aire) calc(var(--aire) + var(--caida));
+}
+
+.otras h2 {
+  font-size: var(--text-frase);
+  line-height: var(--text-frase--line-height);
+}
+
+.otras ul {
+  margin-block: 1.25rem 1rem;
+}
+
+.otras li a {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--color-linea);
+}
+
+.otras .marco {
+  aspect-ratio: 1 / 1;
+}
+
+.otras-nombre {
+  font-weight: 600;
+  line-height: 1.25;
+  text-underline-offset: 0.3em;
+}
+
+.otras a:hover .otras-nombre {
+  text-decoration-line: underline;
+}
+
+.otras .precio {
+  font-size: 1.375rem;
+}
+
+@media (min-width: 64rem) {
+  .otras ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-block: 2.5rem;
+  }
+
+  .otras li:nth-child(even) {
+    margin-top: 2.5rem;
+  }
+
+  .otras li a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .otras .marco {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0.625rem;
+  }
+}
+
+/* -------------------------------- Pie ------------------------------ */
+/* La última escena: el pedido, lo que falta saber y la marca, que vuelve a florecer. */
+.pie {
+  --titular: clamp(2.5rem, 12.6vw, 4.75rem);
+  container-type: inline-size;
+  overflow: clip;
+  /* Tapa el último píxel de la página, que si no deja ver el fondo claro. */
+  margin-bottom: -1px;
+  padding-top: calc(var(--caida) + clamp(3rem, 6vw, 5rem));
+}
+
+.pie-grilla {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.pie-cierre {
+  display: grid;
+  gap: 2rem;
+}
+
+.pie-titulo {
+  font-size: var(--titular);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  word-spacing: 0.05em;
+  text-wrap: nowrap;
+}
+
+.pie-pedido {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+.pie-pedido > * {
+  justify-self: start;
+}
+
+.pie-pedido ul {
+  width: 100%;
+}
+
+.pie-pedido li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.625rem;
+  border-top: 1px solid rgb(238 241 236 / 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+.pie-total {
+  font-weight: 600;
+}
+
+.pie-total .precio {
+  color: var(--color-cal);
+}
+
+.pie-ayuda {
+  max-width: 34ch;
+  margin-top: 1.5rem;
+}
+
+.pie-respuestas {
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
+  font-size: var(--text-guia);
+  font-weight: 500;
+}
+
+.pie-respuestas li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  line-height: 1.4;
+}
+
+.pie-datos {
+  display: grid;
+  gap: 1rem 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(238 241 236 / 0.22);
+}
+
+.pie-datos nav ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+.pie-datos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  text-underline-offset: 0.3em;
+}
+
+.pie-datos a:hover {
+  text-decoration-line: underline;
+}
+
+.pie-datos p {
+  color: rgb(238 241 236 / 0.78);
+}
+
+.pie-datos button {
+  display: block;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* La misma flor de la entrada, con los pétalos abriendo sin apuro. */
+.pie-roseta {
+  position: relative;
+  order: 1;
+  width: min(100%, 26rem);
+  aspect-ratio: 1;
+  margin: 0 auto -1rem;
+}
+
+.pie-roseta :is(img, div) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Con JavaScript la flor siempre aparece abriéndose, nunca ya abierta. */
+html[data-js] .pie-roseta[data-espera] img {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pie-roseta .petalo {
+    opacity: 0;
+  }
+
+  .pie-roseta[data-abierta] .petalo {
+    animation: petalo-abrir 1.7s var(--asoma) calc(var(--o) * 55ms) both;
+  }
+
+  .pie-roseta[data-abierta] .petalo-color {
+    animation: petalo-tenir 1.5s var(--asoma) calc(0.35s + var(--o) * 55ms) both;
+  }
+}
+
+/* De borde a borde: el divisor es el ancho del nombre en esta letra, medido en em. */
+.pie-marca {
+  padding-inline: var(--borde);
+  font-family: var(--font-titulo);
+  font-size: calc((100cqw - 2 * var(--borde)) / 4.36);
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.pie-marca span {
+  display: block;
+}
+
+@media (min-width: 64rem) {
+  .pie {
+    --titular: clamp(4.25rem, 7.2vw, 8.25rem);
+  }
+
+  /* La primera columna mide lo que el titular; el resto es para la flor, que se va por el borde. */
+  .pie-grilla {
+    grid-template-columns: calc(var(--titular) * 6.5) minmax(0, 1fr);
+    gap: 3.5rem clamp(1rem, 4vw, 4rem);
+  }
+
+  .pie-roseta {
+    order: 0;
+    align-self: center;
+    width: calc(100% + var(--margen) * 0.9);
+    margin: 0;
+  }
+
+  .pie-datos {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) auto;
+  }
+
+  .pie-datos nav {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .pie-datos > ul {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+
+  .pie-derechos {
+    align-self: end;
+  }
+
+  .pie-marca {
+    margin-top: 1rem;
+    font-size: calc((100cqw - 2 * var(--borde)) / 7.88);
+  }
+
+  .pie-marca span {
+    display: inline;
+  }
+}
+
+@media (min-width: 80rem) {
+  .pie-cierre {
+    grid-template: auto 1fr / minmax(0, 20rem) minmax(0, 1fr);
+    gap: 2.5rem 3rem;
+  }
+
+  .pie-titulo {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,91 +1,70 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import LogoMarca from "@/components/LogoMarca";
-import { useBloquearScroll } from "@/lib/useBloquearScroll";
+import { rosetaEnCapas, tonosDeRoseta } from "@/lib/roseta";
 
-// La animación vive en CSS (clases .intro-* de app/globals.css): arranca con el primer pintado,
-// sin esperar a React, y se va sola aunque JavaScript no cargue. Este componente solo traba el
-// scroll mientras dura y la saca del DOM al terminar.
-// 2,4 s en pantalla + 0,9 s de salida: coincide con --intro-pausa y --intro-salida.
-const DURACION = 3300;
+// La animación vive en app/intro.css y empieza con el primer pintado, sin esperar a React.
+// El dibujo va solo en el HTML del servidor: en el navegador no hace falta volver a generarlo ni
+// descargarlo dos veces. Por eso tampoco se repite al navegar o cambiar de idioma.
+const enServidor = typeof window === "undefined";
+const NOMBRE = "Terraza Suculenta";
 
-// Se ve en cada entrada al sitio, pero no al navegar dentro de él (por ejemplo, al cambiar de idioma).
-const intro = { mostrada: false };
+const letras = () =>
+  [...NOMBRE].map((letra, i) => `<span style="--l:${i}">${letra}</span>`).join("");
 
-// Valores fijos (no aleatorios) para que el HTML del servidor y el del navegador coincidan.
-const HOJAS = [
-  { x: 6, desde: -8, tam: 14, dur: 3.6, retraso: 0, giro: 120, vaiven: 12, tono: "text-sage/40" },
-  { x: 18, desde: 20, tam: 10, dur: 3.4, retraso: 0.3, giro: -90, vaiven: -10, tono: "text-sage-dark/30" },
-  { x: 31, desde: -4, tam: 12, dur: 3.8, retraso: 0.1, giro: 150, vaiven: 14, tono: "text-sage/35" },
-  { x: 44, desde: 52, tam: 9, dur: 3.2, retraso: 0.5, giro: -120, vaiven: -8, tono: "text-sage-dark/25" },
-  { x: 62, desde: 6, tam: 13, dur: 3.7, retraso: 0.2, giro: 110, vaiven: 12, tono: "text-sage/40" },
-  { x: 74, desde: 30, tam: 10, dur: 3.3, retraso: 0.4, giro: -140, vaiven: -12, tono: "text-sage-dark/30" },
-  { x: 86, desde: -10, tam: 15, dur: 3.9, retraso: 0, giro: 90, vaiven: 10, tono: "text-sage/35" },
-  { x: 94, desde: 44, tam: 9, dur: 3.1, retraso: 0.6, giro: -100, vaiven: -9, tono: "text-sage/30" },
-];
+const ESCENA = enServidor
+  ? `<svg width="0" height="0" style="position:absolute"><defs>${tonosDeRoseta()}</defs></svg>` +
+    `<div class="intro-telon intro-telon-atras"></div>` +
+    `<div class="intro-telon"><p class="intro-nombre">${letras()}</p></div>` +
+    `<div class="intro-viaje"><div class="intro-flor">${rosetaEnCapas()}</div></div>`
+  : "";
 
-function Hoja() {
+// Corre en el <head>, antes de pintar: elige la versión, permite saltearla y la retira al final.
+// Si la página no termina de cargar, a los 6 segundos muestra igual lo que espera al scroll.
+const ARRANQUE = enServidor
+  ? `(function () {
+  var raiz = document.documentElement, version = "completa";
+  raiz.dataset.js = "";
+  try {
+    if (/\\/suculentas\\//.test(location.pathname) || localStorage.getItem("ts-intro")) version = "corta";
+    else localStorage.setItem("ts-intro", "1");
+  } catch (e) {}
+  raiz.dataset.intro = version;
+  var eventos = ["pointerdown", "wheel", "touchmove", "keydown"];
+  function saltar() {
+    eventos.forEach(function (tipo) { removeEventListener(tipo, saltar, true); });
+    if (!document.getAnimations) return;
+    document.getAnimations().forEach(function (animacion) {
+      var nodo = animacion.effect && animacion.effect.target;
+      if (nodo && nodo.closest(".intro, [data-tras-intro]")) animacion.updatePlaybackRate(4);
+    });
+  }
+  eventos.forEach(function (tipo) { addEventListener(tipo, saltar, { capture: true, passive: true }); });
+  document.addEventListener("animationend", function (evento) {
+    if (evento.animationName !== "intro-fin") return;
+    raiz.dataset.intro = "no";
+    eventos.forEach(function (tipo) { removeEventListener(tipo, saltar, true); });
+  });
+  setTimeout(function () { if (!("motor" in raiz.dataset)) delete raiz.dataset.js; }, 6000);
+})();`
+  : "";
+
+export function ScriptIntro() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="size-full">
-      <path d="M4 20C4 10.5 10.5 4 20 4c0 9.5-6.5 16-16 16Z" />
-    </svg>
+    <script
+      type={enServidor ? "text/javascript" : "text/plain"}
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: ARRANQUE }}
+    />
   );
 }
 
 export default function Intro() {
-  const [visible, setVisible] = useState(() => !intro.mostrada);
-
-  useEffect(() => {
-    if (!visible) return;
-    intro.mostrada = true;
-    const fin = setTimeout(() => setVisible(false), DURACION);
-    return () => clearTimeout(fin);
-  }, [visible]);
-
-  useBloquearScroll(visible);
-
-  if (!visible) return null;
-
   return (
     <div
-      className="intro fixed inset-0 z-100 grid place-items-center overflow-hidden bg-papel"
+      className="intro"
       aria-hidden="true"
-    >
-      <div className="pointer-events-none absolute inset-0">
-        {HOJAS.map((hoja) => (
-          <span
-            key={`${hoja.x}-${hoja.desde}`}
-            className={`intro-hoja absolute top-0 ${hoja.tono}`}
-            style={{
-              left: `${hoja.x}%`,
-              width: hoja.tam,
-              height: hoja.tam,
-              animationDuration: `${hoja.dur}s`,
-              animationDelay: `${hoja.retraso}s`,
-              "--desde": `${hoja.desde}vh`,
-              "--giro": `${hoja.giro}deg`,
-              "--vaiven": `${hoja.vaiven}px`,
-            }}
-          >
-            <Hoja />
-          </span>
-        ))}
-      </div>
-
-      <div className="intro-contenido relative flex flex-col items-center px-6">
-        <div className="relative">
-          <span className="intro-halo absolute -inset-12 rounded-full bg-white/80 blur-2xl" />
-          <LogoMarca ancho={120} loading="eager" className="intro-logo size-20 shadow-sm ring-1 ring-ink/5" />
-        </div>
-        <p className="intro-nombre mt-7 font-serif text-[26px] whitespace-nowrap text-ink">
-          Terraza Suculenta
-        </p>
-        <span className="intro-linea mt-4 h-px w-10 bg-terracotta/70" />
-        <p className="intro-lema mt-4 text-[10px] font-medium tracking-[0.35em] text-ink/45 uppercase">
-          Palermo · Buenos Aires
-        </p>
-      </div>
-    </div>
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: ESCENA }}
+    />
   );
 }

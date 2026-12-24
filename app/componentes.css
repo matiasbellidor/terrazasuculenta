@@ -1,0 +1,585 @@
+/* Piezas compartidas: estructura, botones, fotos, titulares, encabezado y menú. */
+
+/* ---------------------------- Estructura --------------------------- */
+.pagina {
+  width: min(100% - 2 * var(--borde), var(--ancho-pagina));
+  margin-inline: auto;
+}
+
+.en-sombra {
+  background: var(--color-sombra);
+  color: var(--color-cal);
+}
+
+/* La sombra entra en diagonal sobre la sección anterior, con la misma inclinación en toda la página. */
+.filo {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(var(--caida) * -1);
+  background: none;
+}
+
+.filo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--color-sombra);
+  clip-path: polygon(0 0, 100% var(--caida), 100% 100%, 0 100%);
+}
+
+.saltar {
+  position: fixed;
+  top: 0.75rem;
+  left: var(--borde);
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-foto);
+  background: var(--color-brote);
+  color: var(--color-sombra);
+  font-weight: 600;
+}
+
+.saltar:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+
+.enlace:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------- Textos ---------------------------- */
+.titulo {
+  font-size: var(--text-titulo);
+  line-height: var(--text-titulo--line-height);
+  letter-spacing: -0.018em;
+}
+
+.bajada {
+  max-width: 60ch;
+  margin-top: 0.75rem;
+  font-size: var(--text-guia);
+  line-height: var(--text-guia--line-height);
+}
+
+.precio {
+  color: var(--color-barro);
+  font-family: var(--font-titulo);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  /* Gloock junta mucho las cifras. */
+  letter-spacing: 0.02em;
+}
+
+/* Lista corta con emoji: siempre a la izquierda y con el texto alineado entre sí. */
+.pistas {
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.pistas li {
+  display: grid;
+  grid-template-columns: 1.625rem minmax(0, 1fr);
+  line-height: 1.4;
+}
+
+/* ------------------------------ Botones ---------------------------- */
+.boton {
+  --ola: var(--color-brote);
+  --ola-texto: var(--color-sombra);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.625rem 1.625rem;
+  overflow: clip;
+  isolation: isolate;
+  border-radius: 99px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.boton-cara,
+.boton-ola {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.boton-icono {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+/* El líquido: lib/liquido.js le va cambiando el recorte. */
+.boton-ola {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: var(--ola);
+  color: var(--ola-texto);
+  clip-path: inset(101% 0 0);
+}
+
+.boton-primario {
+  background: var(--color-hoja);
+  color: var(--color-blanco);
+}
+
+.boton-contorno {
+  --ola: var(--color-hoja);
+  --ola-texto: var(--color-blanco);
+  box-shadow: inset 0 0 0 1.5px var(--color-hoja);
+  color: var(--color-hoja);
+}
+
+/* Texto oscuro sobre claro: un punto más de peso para que se vea igual de firme. */
+.boton-brote {
+  --ola: var(--color-cal);
+  background: var(--color-brote);
+  color: var(--color-sombra);
+  font-weight: 680;
+}
+
+.boton-contorno-claro {
+  --ola: var(--color-cal);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-cal) 55%, transparent);
+  color: var(--color-cal);
+}
+
+.boton-grande {
+  min-height: 4rem;
+  padding-inline: 2.25rem;
+  font-size: 1.25rem;
+}
+
+.boton-grande .boton-icono {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Con el teclado: lleno y con anillo. */
+.boton:focus-visible .boton-ola {
+  clip-path: none !important;
+}
+
+/* Sin el motor, el relleno sube parejo. */
+@media (hover: hover) {
+  html:not([data-motor]) .boton-ola {
+    transition: clip-path 0.5s var(--asoma);
+  }
+
+  html:not([data-motor]) .boton:hover .boton-ola {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-ola,
+  html:not([data-motor]) .boton-ola {
+    opacity: 0;
+    clip-path: none;
+    transition: opacity 0.12s;
+  }
+
+  .boton:hover .boton-ola,
+  .boton:active .boton-ola,
+  .boton:focus-visible .boton-ola {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------- Fotos ----------------------------- */
+.marco {
+  position: relative;
+  display: block;
+  overflow: clip;
+  border-radius: var(--radius-foto);
+  background: color-mix(in srgb, var(--color-hoja) 14%, var(--color-cal));
+}
+
+.marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marco[data-abre] img {
+    transition:
+      clip-path 1.05s var(--asoma),
+      transform 1.5s var(--asoma);
+  }
+
+  html[data-js] .marco[data-abre]:not([data-visto]) img {
+    transform: scale(1.08);
+  }
+
+  /* Un telón del color del marco se corre hacia un lado. No se recorta la foto porque el navegador
+     no adelanta la descarga de una imagen que no se ve. */
+  html[data-js] .marco[data-abre]:not([data-abre="centro"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    transition: transform 1.05s var(--asoma);
+  }
+
+  .marco[data-abre="arriba"] {
+    --telon: scaleY(0);
+    --bisagra: bottom;
+  }
+
+  .marco[data-abre="abajo"] {
+    --telon: scaleY(0);
+    --bisagra: top;
+  }
+
+  .marco[data-abre="izquierda"] {
+    --telon: scaleX(0);
+    --bisagra: right;
+  }
+
+  .marco[data-abre="derecha"] {
+    --telon: scaleX(0);
+    --bisagra: left;
+  }
+
+  .marco[data-abre]::after {
+    transform-origin: var(--bisagra);
+  }
+
+  html[data-js] .marco[data-visto]:not([data-abre="centro"])::after {
+    transform: var(--telon);
+  }
+
+  .marco[data-abre="centro"] img {
+    clip-path: inset(0);
+  }
+
+  html[data-js] .marco[data-abre="centro"]:not([data-visto]) img {
+    clip-path: inset(22% 26%);
+  }
+
+  /* La planta se inclina hacia el puntero, apoyada en la base (lib/motor.js). */
+  [data-inclina] .marco img {
+    transform-origin: 50% 100%;
+    transition:
+      clip-path 1.05s var(--asoma),
+      transform 1.5s var(--asoma),
+      rotate 0.9s var(--asoma),
+      scale 0.9s var(--asoma);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-inclina]:hover .marco img {
+      rotate: var(--inclina, 0deg);
+      scale: 1.06;
+    }
+  }
+}
+
+/* --------------------- Titulares línea por línea -------------------- */
+.lineas {
+  display: grid;
+}
+
+.linea {
+  display: block;
+  overflow: clip;
+  /* Aire para que la máscara no corte tildes ni colas. */
+  margin-block: -0.16em;
+  padding-block: 0.16em;
+}
+
+.linea > span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lineas[data-abre] .linea > span {
+    transition: transform 1s var(--asoma);
+  }
+
+  .lineas .linea:nth-child(2) > span {
+    transition-delay: 0.09s;
+  }
+
+  .lineas .linea:nth-child(3) > span {
+    transition-delay: 0.18s;
+  }
+
+  html[data-js] .lineas[data-abre]:not([data-visto]) .linea > span {
+    transform: translateY(130%);
+  }
+}
+
+/* ----------------------------- Encabezado -------------------------- */
+.encabezado {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  background: var(--color-cal);
+  color: var(--color-tinta);
+}
+
+.encabezado-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: var(--encabezado);
+}
+
+html[data-motor] .encabezado {
+  position: fixed;
+  transition:
+    transform 0.45s var(--asoma),
+    background-color 0.25s;
+}
+
+.encabezado[data-sobre-foto] {
+  background: transparent;
+  color: var(--color-cal);
+}
+
+html[data-solida] .encabezado,
+html[data-barra="oculta"] .encabezado:focus-within {
+  background: var(--color-cal);
+  color: var(--color-tinta);
+}
+
+html[data-barra="oculta"] .encabezado:not(:focus-within) {
+  transform: translateY(-101%);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.logo-roseta {
+  flex: none;
+  width: var(--logo);
+  height: var(--logo);
+}
+
+.marca-nombre {
+  font-family: var(--font-titulo);
+  font-size: 1.375rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.encabezado-enlaces {
+  display: none;
+}
+
+.encabezado-enlaces a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  font-weight: 500;
+  text-underline-offset: 0.4em;
+  text-decoration-thickness: 1.5px;
+}
+
+.encabezado-enlaces a:hover {
+  text-decoration-line: underline;
+}
+
+.encabezado-lado {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.encabezado-icono,
+.encabezado-idioma {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 99px;
+  transition: background-color 0.2s;
+}
+
+.encabezado-idioma {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.encabezado-pedido {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+  border-radius: 99px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+@media (hover: hover) {
+  :is(.encabezado-icono, .encabezado-idioma, .encabezado-pedido):hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+
+.contador {
+  display: grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding-inline: 0.375rem;
+  border-radius: 99px;
+  background: var(--color-brote);
+  color: var(--color-sombra);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contador {
+    animation: contador 0.6s var(--asoma);
+  }
+}
+
+@keyframes contador {
+  from {
+    transform: translateY(-0.6rem) scale(1.5);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  /* En el celular el nombre va en dos renglones y no compite con los controles. */
+  .encabezado .marca-nombre {
+    font-size: 1.125rem;
+  }
+
+  .encabezado .marca-nombre span {
+    display: block;
+  }
+
+  .encabezado-pedido .contador {
+    position: absolute;
+    top: 0;
+    right: -0.125rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .encabezado-enlaces {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .encabezado-pedido {
+    margin-left: 0.5rem;
+    padding-inline: 1.25rem;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 40%, transparent);
+  }
+}
+
+/* Menú del celular: popover nativo, funciona sin JavaScript. */
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 max(1.5rem, env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--color-sombra);
+  color: var(--color-cal);
+}
+
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-enlaces {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.menu-enlaces a {
+  padding-block: 0.375rem;
+  font-family: var(--font-titulo);
+  font-size: clamp(2.25rem, 11vw, 3.5rem);
+  line-height: 1.12;
+}
+
+.menu-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+.menu-pie a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+@supports not selector(:popover-open) {
+  .menu,
+  [popovertarget="menu"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.45s var(--asoma),
+      overlay 0.45s allow-discrete,
+      display 0.45s allow-discrete;
+  }
+
+  .menu:popover-open {
+    clip-path: inset(0);
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+}

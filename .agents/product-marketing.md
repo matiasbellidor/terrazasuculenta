@@ -1,7 +1,7 @@
 # Product Marketing Context — Terraza Suculenta
 
-**Document version:** v3
-**Last updated:** 2026-10-18
+**Document version:** v4
+**Last updated:** 2026-12-24
 
 > **Fuentes:** **[dueña]** = lo confirmó el usuario. **[sitio]** = texto redactado por Claude, sin validar con clientes. **[inferido]** = deducción a confirmar. **PENDIENTE** = falta el dato; no inventarlo.
 
@@ -9,11 +9,12 @@
 **One-liner:** Tienda boutique de suculentas en Palermo (CABA): cada planta viene con su maceta y una presentación de regalo, y se compra por WhatsApp. [dueña]
 **What it does:** Vende suculentas de interior como objeto decorativo. El cliente elige en el catálogo web, escribe por WhatsApp con un mensaje ya armado y se coordinan el pago y la entrega. [dueña]
 **Product category:** Suculentas y plantas de interior para decorar y regalar. [dueña]
-**Product type:** Comercio local B2C, sin local a la calle. Catálogo web sin carrito; la venta se cierra por chat. [dueña]
+**Product type:** Comercio local B2C, sin local a la calle. Catálogo web con "Mi pedido" (se arma en el navegador, sin cuentas ni pago online); la venta se cierra por chat. [dueña]
 **Business model:** Venta por unidad. **$34.999 ARS** por planta y **$15.799 ARS** las "sucus mini para regalar". El precio incluye la suculenta, su maceta y la presentación de regalo. [dueña]
 - **Pagos:** transferencia bancaria, Mercado Pago o efectivo. [dueña]
 - **Entrega:** envíos dentro de CABA, o retiro en un punto de Las Cañitas (Palermo). La dirección se pasa por WhatsApp y el horario se coordina. [dueña]
 - PENDIENTE: costo y demora del envío.
+- PENDIENTE: si los arreglos en cuencos de Instagram están a la venta y desde qué precio. La sección está hecha y apagada (`MOSTRAR_ARREGLOS` en `lib/datos.js`).
 - **Catálogo (fotos reales de la dueña):** Crassula ovata 'Gollum', Pachyphytum oviferum, Echeveria, Haworthiopsis fasciata (cebrita), Mix de rosetas coloridas (pachyveria y otras) y Sucus mini para regalar. Las fichas de cuidado las redactó Claude a partir de fuentes de jardinería: PENDIENTE que las valide la dueña.
 
 ## Target Audience
@@ -54,7 +55,7 @@ PENDIENTE: la dueña no nombró competidores.
 | "¿Cómo pago?" | Transferencia, Mercado Pago o efectivo. [dueña] |
 | "$34.999 es caro para una suculenta" | Incluye maceta y presentación de regalo. [dueña] |
 | "Se me va a morir" | Ficha de cuidados por planta y consultas por WhatsApp. [sitio] |
-| "¿Es confiable?" | Más de 1.000 seguidores en Instagram (1.004 al 2026-10-18); funcionan desde 2023. [dueña] |
+| "¿Es confiable?" | Más de 1.600 seguidores en Instagram (1.649 en diciembre de 2026); funcionan desde 2023. [dueña] |
 
 **Anti-persona:** quien busca la planta más barata o compras mayoristas. [inferido]
 
@@ -82,8 +83,8 @@ Fuentes: el lema de la dueña y el estilo pedido ("minimalista, natural y profes
 **Never use (and why):** testimonios, cifras, premios o reseñas inventados (regla de la dueña).
 
 ## Proof Points
-**Metrics:** más de 1.000 seguidores en Instagram (1.004 al 2026-10-18) [dueña]; desde 2023 [dueña]. No hay cifras de ventas para mostrar. [dueña]
-**Testimonials:** ninguno real todavía. Las 8 historias de prueba se reemplazaron por ilustraciones de "ideas para decorar", sin usuarios ni frases inventadas. La sección queda visible a pedido de la dueña, hasta tener historias reales con permiso.
+**Metrics:** más de 1.600 seguidores en Instagram (1.649 en diciembre de 2026) [dueña]; desde 2023 [dueña]. No hay cifras de ventas para mostrar. [dueña]
+**Testimonials:** ninguno real todavía. El sitio no tiene sección de testimonios hasta contar con historias reales y permiso para publicarlas. La galería muestra fotos reales; las ilustraciones generadas se sacaron. [dueña]
 **Value themes:**
 | Theme | Proof |
 |---|---|
@@ -93,8 +94,8 @@ Fuentes: el lema de la dueña y el estilo pedido ("minimalista, natural y profes
 
 ## Goals
 **Business goal:** vender por WhatsApp desde la web. Lanzamiento: Día de la Madre (2026-10-18). [dueña]
-**Conversion action:** clic en "Comprar por WhatsApp" o "Hacer una consulta". En GA4 se mide como evento `generate_lead`.
-**Current metrics:** ninguna todavía; GA4 se instala con este plan.
+**Conversion action:** abrir WhatsApp con un pedido claro: "Comprar por WhatsApp" (una planta) o "Enviar pedido por WhatsApp" (varias). En GA4 se mide como evento `generate_lead` (ver `medicion.md`).
+**Current metrics:** ninguna todavía. PENDIENTE confirmar que `NEXT_PUBLIC_GA_ID` esté cargada en Vercel.
 **Domain:** subdominio de vercel.app. [dueña]
 **Google Business Profile:** no tienen; se recomienda crearlo como negocio con zona de servicio (CABA), sin mostrar la dirección. [dueña + recomendación]
 
@@ -106,8 +107,11 @@ No hacen anuncios por ahora.
 |---|---|---|---|---|
 | 2026-10-18 | No inventar testimonios, cifras, premios ni datos | Regla de la dueña | Todas las skills | active |
 | 2026-10-18 | La marca habla de vos | Confirmado por la dueña | Copy | active |
+| 2026-12-24 | El nombre común va adelante y el científico acompaña ("Cebrita") | Brief del rediseño: así se buscan | Copy, SEO | active |
+| 2026-12-24 | No decir que las plantas se cultivan en la terraza: las fotos las muestran ahí y es todo lo que se sabe | Brief del rediseño | Copy | active |
 
 ## Changelog
+- v4 (2026-12-24) — Rediseño "La terraza": pedido de varias plantas en un solo mensaje, sección de regalos, 1.649 seguidores, sin ilustraciones generadas.
 - v3 (2026-10-18) — Nuevo catálogo con fotos reales de la dueña (6 artículos) y segundo precio: $15.799 las sucus mini para regalar.
 - v2 (2026-10-18) — Respuestas de la dueña: pagos, envíos en CABA, retiro en Las Cañitas, qué incluye el precio, voseo, dominio vercel.app, 1.004 seguidores en Instagram, compran para casa y para regalar.
 - v1 (2026-10-18) — Borrador inicial deducido del código y del contenido del sitio.

@@ -1,47 +1,54 @@
 import { Plus } from "lucide-react";
 import { WhatsAppIcon } from "@/components/IconosMarca";
+import { formatearPrecio, nombresDe, precioDesde, productos } from "@/lib/datos";
+import { linkWhatsApp } from "@/lib/mensaje";
+import { rellenar } from "@/lib/rellenar";
 
-export default function PreguntasFrecuentes({ t, precio, enlaceWhatsApp }) {
+const enMinuscula = (texto) => texto[0].toLowerCase() + texto.slice(1);
+
+// Los datos de las respuestas (precio, plantas más fáciles y su riego) salen de lib/datos.js.
+function datosDe(idioma) {
+  const [primera, segunda] = productos.filter(({ muyFacil }) => muyFacil);
+  return {
+    precio: formatearPrecio(precioDesde, idioma),
+    facil1: nombresDe(primera, idioma).principal,
+    facil2: nombresDe(segunda, idioma).principal,
+    riego1: enMinuscula(primera[idioma].riegoCorto),
+    riego2: enMinuscula(segunda[idioma].riegoCorto),
+  };
+}
+
+export default function PreguntasFrecuentes({ idioma, t }) {
+  const datos = datosDe(idioma);
+
   return (
-    <section id="preguntas" className="scroll-mt-16 bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <header className="text-center">
-          <p className="text-xs font-semibold tracking-[0.25em] text-terracotta-dark uppercase">
-            {t.preguntas.etiqueta}
-          </p>
-          <h2 className="mt-3 font-serif text-3xl text-balance sm:text-4xl">
-            {t.preguntas.titulo}
-          </h2>
-        </header>
-
-        {/* <details> deja las respuestas en el HTML: las leen Google y los asistentes de IA */}
-        <div className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
-          {t.preguntas.lista.map(({ pregunta, respuesta }) => (
-            <details key={pregunta} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium text-ink transition hover:text-sage-dark [&::-webkit-details-marker]:hidden">
+    <section id="preguntas" aria-labelledby="preguntas-titulo" className="preguntas">
+      <div className="pagina preguntas-grilla">
+        <h2 id="preguntas-titulo" className="titulo">
+          {t.preguntas.titulo}
+        </h2>
+        {/* <details> deja las respuestas en el HTML: las leen Google y los asistentes de IA. */}
+        <div className="preguntas-lista">
+          {t.preguntas.lista.map(({ pregunta, respuesta }, i) => (
+            <details key={pregunta} open={i === 0}>
+              <summary>
                 {pregunta}
-                <Plus
-                  className="size-5 shrink-0 text-sage-dark transition group-open:rotate-45"
-                  aria-hidden="true"
-                />
+                <Plus className="size-6" aria-hidden="true" />
               </summary>
-              <p className="pb-5 text-sm leading-relaxed text-ink/70 sm:text-base">
-                {typeof respuesta === "function" ? respuesta(precio) : respuesta}
-              </p>
+              <p>{rellenar(respuesta, datos)}</p>
             </details>
           ))}
         </div>
-
-        <div className="mt-10 flex flex-col items-center gap-4 text-center">
-          <p className="text-ink/70">{t.preguntas.otraPregunta}</p>
+        <div>
+          <p>{t.preguntas.ayuda}</p>
           <a
-            href={enlaceWhatsApp}
+            href={linkWhatsApp(t.whatsapp.consulta)}
             target="_blank"
             rel="noopener noreferrer"
             data-ubicacion="preguntas"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-sage px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sage-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+            className="enlace"
           >
-            <WhatsAppIcon className="size-4" />
+            <WhatsAppIcon className="size-5" />
             {t.preguntas.escribinos}
           </a>
         </div>

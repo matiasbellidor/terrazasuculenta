@@ -1,22 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Gift, MapPin, Truck } from "lucide-react";
-import Caracteristicas from "@/components/Caracteristicas";
+import BarraMovil from "@/components/BarraMovil";
+import BotonLiquido from "@/components/BotonLiquido";
+import ControlPedido from "@/components/ControlPedido";
+import Cuidados from "@/components/Cuidados";
 import EventoVistaProducto from "@/components/EventoVistaProducto";
-import Footer from "@/components/Footer";
-import { WhatsAppIcon } from "@/components/IconosMarca";
 import JsonLd from "@/components/JsonLd";
+import MarcoFoto from "@/components/MarcoFoto";
 import Navbar from "@/components/Navbar";
-import { formatearPrecio, linkWhatsApp, nombreDe, productos } from "@/lib/datos";
+import Pie from "@/components/Pie";
+import { buscarProducto, formatearPrecio, nombresDe, productos } from "@/lib/datos";
 import { grafo, migas, producto as esquemaProducto } from "@/lib/esquemas";
+import { fotoDeProducto } from "@/lib/fotos";
 import { conIdioma } from "@/lib/idiomas";
+import { linkWhatsApp, mensajeDePlanta } from "@/lib/mensaje";
+import { rellenar } from "@/lib/rellenar";
 import { alternativas } from "@/lib/sitio";
 import { textos } from "@/lib/textos";
 
-const ICONOS_DATOS = [Truck, MapPin, Gift];
-
-const buscarProducto = (slug) => productos.find((producto) => producto.slug === slug);
+// La ficha es estática y llega entera: es mejor esperar un instante que mostrar un hueco mientras carga.
+export const instant = false;
 
 export function generateStaticParams() {
   return productos.map(({ slug }) => ({ slug }));
@@ -24,12 +28,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
-  const producto = buscarProducto(slug);
-  if (!producto) notFound();
-  const info = producto[lang];
-  const t = textos[lang];
-  const nombre = `${nombreDe(producto, lang)} (${info.nombreComun})`;
-  const descripcion = `${info.descripcion} ${formatearPrecio(producto.precio, lang)}. ${t.catalogo.incluye}.`;
+  const planta = buscarProducto(slug);
+  if (!planta) notFound();
+  const { principal, secundario } = nombresDe(planta, lang);
+  const nombre = `${principal} (${secundario})`;
+  const { src, ancho, alto, alt } = fotoDeProducto(slug, lang);
+  const descripcion = `${planta[lang].descripcion} ${formatearPrecio(planta.precio, lang)}. ${textos[lang].catalogo.incluye}.`;
 
   return {
     title: `${nombre} | Terraza Suculenta`,
@@ -41,139 +45,115 @@ export async function generateMetadata({ params }) {
       siteName: "Terraza Suculenta",
       locale: lang === "en" ? "en_US" : "es_AR",
       type: "website",
-      images: [{ url: producto.imagen, alt: nombre }],
+      images: [{ url: src, width: ancho, height: alto, alt }],
     },
   };
 }
 
 export default async function PaginaProducto({ params }) {
   const { lang, slug } = await params;
-  const producto = buscarProducto(slug);
-  if (!producto) notFound();
+  const planta = buscarProducto(slug);
+  if (!planta) notFound();
 
   const t = textos[lang];
-  const info = producto[lang];
-  const nombre = nombreDe(producto, lang);
-  const inicio = conIdioma(lang);
-  const otros = productos.filter((otro) => otro.slug !== slug);
+  const info = planta[lang];
+  const { principal, secundario } = nombresDe(planta, lang);
+  const catalogo = `${conIdioma(lang)}#catalogo`;
+  const mensaje = mensajeDePlanta(planta, lang);
 
   return (
     <>
-      <JsonLd datos={grafo(esquemaProducto(producto, lang), migas(producto, lang))} />
+      <JsonLd datos={grafo(esquemaProducto(planta, lang), migas(planta, lang))} />
       <EventoVistaProducto slug={slug} />
       <Navbar idioma={lang} ruta={`/suculentas/${slug}`} />
-      <main className="flex-1">
-        <nav aria-label={t.producto.migas} className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
-          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-ink/55">
-            <li>
-              <Link href={inicio} className="transition hover:text-sage-dark">
-                {t.footer.inicio}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href={`${inicio}#catalogo`} className="transition hover:text-sage-dark">
-                {t.nav.catalogo}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-ink/80 italic">
-              {nombre}
-            </li>
-          </ol>
-        </nav>
-
-        <article className="mx-auto mt-6 grid max-w-6xl gap-8 px-4 pb-16 sm:px-6 md:grid-cols-2 md:gap-12 lg:gap-16 lg:pb-24">
-          <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-sage/10 shadow-sm ring-1 ring-ink/5">
-            <Image
-              src={producto.imagen}
-              alt={`${nombre} (${info.nombreComun})`}
-              fill
-              preload
-              sizes="(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-
-          <div className="flex flex-col md:py-4">
-            <p className="text-xs font-semibold tracking-[0.2em] text-sage-dark uppercase">
-              {info.nombreComun}
+      <main id="contenido" className="ficha">
+        <article className="ficha-planta">
+          <MarcoFoto
+            foto={fotoDeProducto(slug, lang)}
+            preload
+            sizes="(min-width: 64rem) 46vw, 100vw"
+            className="ficha-foto"
+          />
+          <div className="ficha-datos">
+            <nav aria-label={t.producto.migas}>
+              <ol className="migas">
+                <li>
+                  <Link href={conIdioma(lang)}>{t.nav.inicio}</Link>
+                </li>
+                <li>
+                  <Link href={catalogo}>{t.nav.catalogo}</Link>
+                </li>
+                <li aria-current="page">{principal}</li>
+              </ol>
+            </nav>
+            <h1>{principal}</h1>
+            <p className="tarjeta-segundo">{secundario}</p>
+            <p className="precio">{formatearPrecio(planta.precio, lang)}</p>
+            <p className="detalle-incluye">
+              <span aria-hidden="true">🎁</span> {t.catalogo.incluye}
             </p>
-            <h1 className="mt-2 font-serif text-4xl italic sm:text-5xl">{nombre}</h1>
-            <p className="mt-4 leading-relaxed text-ink/70">{info.descripcion}</p>
-
-            <p className="mt-6 text-3xl font-semibold text-terracotta">
-              {formatearPrecio(producto.precio, lang)}
-            </p>
-            <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-ink/60">
-              <Gift className="size-4" aria-hidden="true" />
-              {t.catalogo.incluye}
-            </p>
-
-            <a
-              href={linkWhatsApp(t.whatsapp.producto(nombre))}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-ubicacion="ficha"
-              data-producto={producto.slug}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sage px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-sage/25 transition hover:bg-sage-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage sm:w-auto sm:self-start"
-            >
-              <WhatsAppIcon className="size-4" />
-              {t.catalogo.comprar}
-            </a>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink/70">
-              {t.hero.datos.map((dato, i) => {
-                const Icono = ICONOS_DATOS[i];
-                return (
-                  <li key={dato} className="inline-flex items-center gap-2">
-                    <Icono className="size-4 text-sage-dark" aria-hidden="true" />
-                    {dato}
-                  </li>
-                );
-              })}
-            </ul>
-
-            <h2 className="mt-10 text-xs font-semibold tracking-[0.2em] text-ink/50 uppercase">
-              {t.modal.caracteristicas}
-            </h2>
-            <Caracteristicas info={info} t={t} />
-          </div>
-        </article>
-
-        <section className="border-t border-ink/5 bg-white py-14 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="font-serif text-2xl sm:text-3xl">{t.producto.otras}</h2>
-            <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
-              {otros.map((otro) => (
-                <li key={otro.slug}>
-                  <Link href={conIdioma(lang, `/suculentas/${otro.slug}`)} className="group block">
-                    <div className="relative aspect-4/5 overflow-hidden rounded-xl bg-sage/10 ring-1 ring-ink/5">
-                      <Image
-                        src={otro.imagen}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                        className="object-cover transition duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <p className="mt-3 font-serif italic transition group-hover:text-sage-dark">
-                      {nombreDe(otro, lang)}
-                    </p>
-                    <p className="text-xs text-ink/55">{otro[lang].nombreComun}</p>
-                  </Link>
+            <div className="ficha-acciones" data-sin-barra="">
+              <div className="acciones">
+                <BotonLiquido
+                  href={linkWhatsApp(mensaje)}
+                  whatsapp
+                  data-ubicacion="ficha"
+                  data-producto={slug}
+                  aria-label={rellenar(t.catalogo.comprarAria, { nombre: principal })}
+                >
+                  {t.catalogo.comprar}
+                </BotonLiquido>
+                <ControlPedido slug={slug} idioma={lang} t={t.pedido} />
+              </div>
+            </div>
+            <ul className="pistas">
+              {t.pie.respuestas.map(({ emoji, texto }) => (
+                <li key={texto}>
+                  <span aria-hidden="true">{emoji}</span>
+                  <span>{texto}</span>
                 </li>
               ))}
             </ul>
-            <Link
-              href={`${inicio}#catalogo`}
-              className="mt-10 inline-flex items-center gap-2 rounded-xl border border-ink/15 px-6 py-3 text-sm font-semibold text-ink transition hover:bg-cream"
-            >
-              {t.producto.volver}
-            </Link>
+            <p className="ficha-descripcion">{info.descripcion}</p>
+            <h2>{t.producto.cuidados}</h2>
+            <Cuidados info={info} t={t.producto} />
           </div>
+        </article>
+
+        <section aria-labelledby="otras-titulo" className="pagina otras">
+          <h2 id="otras-titulo">{t.producto.otras}</h2>
+          <ul>
+            {productos
+              .filter((otra) => otra.slug !== slug)
+              .map((otra) => {
+                const { src, ancho, alto, foco } = fotoDeProducto(otra.slug, lang);
+                return (
+                  <li key={otra.slug}>
+                    <Link href={conIdioma(lang, `/suculentas/${otra.slug}`)} data-inclina="">
+                      <span className="marco">
+                        <Image
+                          src={src}
+                          alt=""
+                          width={ancho}
+                          height={alto}
+                          sizes="(min-width: 64rem) 19vw, 6rem"
+                          style={{ objectPosition: foco }}
+                        />
+                      </span>
+                      <span className="otras-nombre">{nombresDe(otra, lang).principal}</span>
+                      <span className="precio">{formatearPrecio(otra.precio, lang)}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+          </ul>
+          <Link href={catalogo} className="enlace">
+            {t.producto.volver}
+          </Link>
         </section>
       </main>
-      <Footer idioma={lang} />
+      <Pie idioma={lang} />
+      <BarraMovil idioma={lang} t={t.pedido} consulta={mensaje} producto={slug} catalogo={catalogo} />
     </>
   );
 }
