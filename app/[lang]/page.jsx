@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Arreglos from "@/components/Arreglos";
 import BarraMovil from "@/components/BarraMovil";
 import Catalogo from "@/components/Catalogo";
@@ -12,6 +13,7 @@ import PreguntasFrecuentes from "@/components/PreguntasFrecuentes";
 import Regalos from "@/components/Regalos";
 import { MOSTRAR_ARREGLOS } from "@/lib/datos";
 import { grafo, negocio, sitio } from "@/lib/esquemas";
+import { esIdioma } from "@/lib/idiomas";
 import { alternativas } from "@/lib/sitio";
 import { textos } from "@/lib/textos";
 
@@ -23,6 +25,7 @@ export async function generateMetadata({ params }) {
 // El recorrido va de la terraza a la casa de quien visita.
 export default async function Page({ params }) {
   const { lang } = await params;
+  if (!esIdioma(lang)) notFound();
   const t = textos[lang];
 
   return (

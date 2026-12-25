@@ -284,7 +284,12 @@ html:not(:has(:target)) :is(.catalogo-lista > li, .catalogo ~ section, .otras, .
 @media (min-width: 80rem) {
   .portada-sombra::before,
   .portada-sombra::after {
-    clip-path: polygon(0 0, 59% 0, 43% 100%, 0 100%);
+    clip-path: polygon(0 0, 60% 0, 45% 100%, 0 100%);
+  }
+
+  /* "for your home" es más largo que "para tu casa": así no se sale de la sombra. */
+  .portada-texto h1:lang(en) {
+    font-size: clamp(5rem, 6.3vw, 6rem);
   }
 }
 

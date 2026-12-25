@@ -13,7 +13,7 @@ import Pie from "@/components/Pie";
 import { buscarProducto, formatearPrecio, nombresDe, productos } from "@/lib/datos";
 import { grafo, migas, producto as esquemaProducto } from "@/lib/esquemas";
 import { fotoDeProducto } from "@/lib/fotos";
-import { conIdioma } from "@/lib/idiomas";
+import { conIdioma, esIdioma } from "@/lib/idiomas";
 import { linkWhatsApp, mensajeDePlanta } from "@/lib/mensaje";
 import { rellenar } from "@/lib/rellenar";
 import { alternativas } from "@/lib/sitio";
@@ -29,7 +29,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
   const planta = buscarProducto(slug);
-  if (!planta) notFound();
+  if (!planta || !esIdioma(lang)) notFound();
   const { principal, secundario } = nombresDe(planta, lang);
   const nombre = `${principal} (${secundario})`;
   const { src, ancho, alto, alt } = fotoDeProducto(slug, lang);
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
 export default async function PaginaProducto({ params }) {
   const { lang, slug } = await params;
   const planta = buscarProducto(slug);
-  if (!planta) notFound();
+  if (!planta || !esIdioma(lang)) notFound();
 
   const t = textos[lang];
   const info = planta[lang];
