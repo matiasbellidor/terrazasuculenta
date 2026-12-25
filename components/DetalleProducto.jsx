@@ -5,13 +5,14 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import Aviso from "@/components/Aviso";
 import BotonLiquido from "@/components/BotonLiquido";
+import ComoVaArmada from "@/components/ComoVaArmada";
 import ControlPedido from "@/components/ControlPedido";
 import Cuidados from "@/components/Cuidados";
 import Emoji from "@/components/Emoji";
 import MarcoFoto from "@/components/MarcoFoto";
 import Tamano from "@/components/Tamano";
 import { registrarVistaProducto } from "@/lib/analitica";
-import { buscarProducto, formatearPrecio, nombresDe } from "@/lib/datos";
+import { MOSTRAR_ARMADO, buscarProducto, formatearPrecio, nombresDe } from "@/lib/datos";
 import { conIdioma } from "@/lib/idiomas";
 import { linkWhatsApp, mensajeDePlanta } from "@/lib/mensaje";
 import { abrirPedido, cantidadDe, cerrarPantallas, usePantalla, usePedido } from "@/lib/pedido";
@@ -64,6 +65,9 @@ export default function DetalleProducto({ idioma, t, fotos }) {
             <Emoji>🎁</Emoji> {t.catalogo.incluye}
           </p>
           <p className="detalle-texto">{info.descripcion}</p>
+          {MOSTRAR_ARMADO && (
+            <ComoVaArmada idioma={idioma} t={t.producto.armado} alIr={cerrarPantallas} />
+          )}
           <h3>{t.producto.cuidados}</h3>
           <Cuidados info={info} t={t.producto} />
           <h3>{t.producto.tamano}</h3>

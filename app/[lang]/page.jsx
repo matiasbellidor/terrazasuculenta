@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Armado from "@/components/Armado";
 import Arreglos from "@/components/Arreglos";
 import BarraMovil from "@/components/BarraMovil";
 import Catalogo from "@/components/Catalogo";
@@ -11,7 +12,7 @@ import Pie from "@/components/Pie";
 import Portada from "@/components/Portada";
 import PreguntasFrecuentes from "@/components/PreguntasFrecuentes";
 import Regalos from "@/components/Regalos";
-import { MOSTRAR_ARREGLOS } from "@/lib/datos";
+import { MOSTRAR_ARMADO, MOSTRAR_ARREGLOS } from "@/lib/datos";
 import { grafo, negocio, sitio } from "@/lib/esquemas";
 import { esIdioma } from "@/lib/idiomas";
 import { alternativas } from "@/lib/sitio";
@@ -35,6 +36,7 @@ export default async function Page({ params }) {
       <main id="contenido">
         <Portada idioma={lang} t={t} />
         <Catalogo idioma={lang} t={t} />
+        {MOSTRAR_ARMADO && <Armado t={t} />}
         <Historia idioma={lang} t={t} />
         <Regalos idioma={lang} t={t} />
         {MOSTRAR_ARREGLOS && <Arreglos idioma={lang} t={t} />}

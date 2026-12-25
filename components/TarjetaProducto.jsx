@@ -3,7 +3,7 @@ import BotonLiquido from "@/components/BotonLiquido";
 import ControlPedido from "@/components/ControlPedido";
 import Emoji from "@/components/Emoji";
 import MarcoFoto from "@/components/MarcoFoto";
-import { formatearPrecio, nombresDe } from "@/lib/datos";
+import { MOSTRAR_ARMADO, formatearPrecio, nombresDe } from "@/lib/datos";
 import { fotoDeProducto } from "@/lib/fotos";
 import { conIdioma } from "@/lib/idiomas";
 import { linkWhatsApp, mensajeDePlanta } from "@/lib/mensaje";
@@ -58,9 +58,13 @@ export default function TarjetaProducto({ producto, idioma, t, abre }) {
               {info.riegoCorto}
             </span>
           </li>
+          {/* Cómo va armada va en el mismo renglón: aparte, el botón bajaba igual y sumaba una viñeta. */}
           <li>
             <Emoji>🎁</Emoji>
-            <span>{t.catalogo.incluye}</span>
+            <span>
+              {t.catalogo.incluye}
+              {MOSTRAR_ARMADO && `. ${t.catalogo.armado}`}
+            </span>
           </li>
         </ul>
       </div>

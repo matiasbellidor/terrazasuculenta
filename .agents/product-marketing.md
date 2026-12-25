@@ -1,7 +1,7 @@
 # Product Marketing Context — Terraza Suculenta
 
-**Document version:** v6
-**Last updated:** 2026-12-24
+**Document version:** v8
+**Last updated:** 2026-12-25
 
 > **Fuentes:** **[dueña]** = lo confirmó el usuario. **[sitio]** = texto redactado por Claude, sin validar con clientes. **[inferido]** = deducción a confirmar. **PENDIENTE** = falta el dato; no inventarlo.
 
@@ -14,6 +14,15 @@
 - **Pagos:** transferencia bancaria, Mercado Pago o efectivo. Desde "Mi pedido" se paga en el momento: con el botón o el QR de Mercado Pago, o copiando el alias o el CVU, y se manda el comprobante por WhatsApp. La plata se comprueba en la cuenta, el sitio no lo sabe. [dueña]
 - PENDIENTE: escanear una vez el QR y confirmar que Mercado Pago muestra a la titular y deja escribir el monto. El link está en `CUENTA_BANCARIA` (`lib/datos.js`): si cambia ahí, cambian el botón y el QR.
 - **Tamaño y apariencia:** el tamaño se indica según el diámetro de la maceta en la que crece. Todas las plantas son únicas y pueden variar en forma y color según la época del año. [dueña]
+- **Cómo va armada cada maceta (confirmado por la dueña, 2026-12-25):** por capas, de abajo hacia arriba. [dueña]
+  1. **Drenaje protegido:** una malla plástica en el orificio de abajo evita que se escape el sustrato, sin tapar la salida del agua.
+  2. **Base de pometina:** una piedra volcánica natural, liviana y muy porosa. Ayuda a que el agua escurra, oxigena las raíces y reduce el riesgo de encharcamiento.
+  3. **Sustrato liviano y de secado rápido:** turba rubia, humus de lombriz, compost de hojas, perlita y pometina granulada. Preparado para suculentas y para la humedad de Buenos Aires.
+  4. **Micorrizas y trichodermas:** microorganismos benéficos que acompañan a las raíces.
+  - Por qué: las suculentas guardan agua en las hojas y no toleran el exceso de riego.
+  - En el sitio: un renglón en cada tarjeta, la versión corta en el detalle y la ficha ("Cómo va armada") y la completa en la portada (`#armado`). Todo depende de `MOSTRAR_ARMADO` en `lib/datos.js`.
+  - Límites: no decir ni insinuar que la planta no se va a morir, que dura garantizado ni que está protegida contra hongos o podredumbre. Se usan los verbos suaves ("ayuda a", "reduce el riesgo", "acompañan"). No sumar ingredientes, beneficios ni garantías.
+- PENDIENTE: si todos los productos, incluidas las sucus mini, se arman con las cuatro capas. Hoy el sitio lo muestra en los seis.
 - PENDIENTE: el diámetro de cada maceta (`maceta` en `lib/datos.js`). Mientras falte, la ficha invita a pedir la medida por WhatsApp.
 - **Entrega:** envíos dentro de CABA, gratis si el pedido supera los $100.000 (`ENVIO_GRATIS_DESDE` en `lib/datos.js`), o retiro en un punto de Las Cañitas (Palermo). La dirección se pasa por WhatsApp y el horario se coordina. [dueña]
 - PENDIENTE: costo del envío por debajo de $100.000 y demora.
@@ -51,14 +60,15 @@ PENDIENTE: la dueña no nombró competidores.
 - Envío gratis en CABA arriba de $100.000. [dueña]
 - Trato directo por WhatsApp, con retiro en Las Cañitas o envío en CABA. [dueña]
 - Selección con criterio estético ("boutique", "simplicidad y estética"). [dueña]
+- Cada maceta armada por capas: malla de drenaje, base de pometina, sustrato liviano para suculentas y micorrizas. [dueña]
 
 ## Objections
 | Objection | Response |
 |---|---|
 | "¿Cómo la recibo?" | Envío en CABA (gratis arriba de $100.000) o retiro en Las Cañitas, coordinado por WhatsApp. [dueña] |
 | "¿Cómo pago?" | Transferencia, Mercado Pago o efectivo. [dueña] |
-| "$48.999 es caro para una suculenta" | Incluye maceta y presentación de regalo. [dueña] |
-| "Se me va a morir" | Ficha de cuidados por planta y consultas por WhatsApp. [sitio] |
+| "$48.999 es caro para una suculenta" | Incluye maceta y presentación de regalo, y la maceta va armada por capas: malla, pometina y sustrato para suculentas. [dueña] |
+| "Se me va a morir" | La maceta se arma por capas para que el agua escurra (sin prometer que no se muera); ficha de cuidados por planta y consultas por WhatsApp. [dueña + sitio] |
 | "¿Me llega igual a la de la foto?" | Cada planta es única: forma y color cambian con la época del año. [dueña] |
 | "¿Es confiable?" | Más de 1.600 seguidores en Instagram (1.649 en diciembre de 2026); funcionan desde 2023. [dueña] |
 
@@ -114,8 +124,11 @@ No hacen anuncios por ahora.
 | 2026-10-18 | La marca habla de vos | Confirmado por la dueña | Copy | active |
 | 2026-12-24 | El nombre común va adelante y el científico acompaña ("Cebrita") | Brief del rediseño: así se buscan | Copy, SEO | active |
 | 2026-12-24 | No decir que las plantas se cultivan en la terraza: las fotos las muestran ahí y es todo lo que se sabe | Brief del rediseño | Copy | active |
+| 2026-12-25 | Titular: "Suculentas para tu casa o para regalar". Reemplaza "Un pedacito de terraza para tu casa", que a la dueña no le gusta | Pedido de la dueña | Portada, imágenes para compartir | active |
+| 2026-12-25 | El armado por capas responde "¿va a sobrevivir?" y justifica el precio, pero nunca se promete que la planta dure ni que no tenga hongos | Pedido de la dueña | Copy, fichas | active |
 
 ## Changelog
+- v8 (2026-12-25) — Titular nuevo ("Suculentas para tu casa o para regalar") y cómo va armada cada maceta, confirmado por la dueña.
 - v7 (2026-12-25) — Botón y QR de Mercado Pago en el paso de pago, con los colores de la marca.
 - v6 (2026-12-24) — Pago por transferencia desde "Mi pedido" (falta el link de Mercado Pago para el botón y el QR) y aclaración de tamaño y apariencia en cada ficha (faltan los diámetros).
 - v5 (2026-12-24) — Precios 40 % más altos ($48.999 y $22.119) y envío gratis en CABA arriba de $100.000.

@@ -1,13 +1,13 @@
 <p align="center">
   <a href="https://terrazasuculenta.vercel.app/?utm_source=github&utm_medium=referral&utm_campaign=readme">
-    <img src="public/opengraph-image.jpg" alt="Un pedacito de terraza para tu casa. Suculentas con maceta y presentación de regalo, de Terraza Suculenta" width="100%">
+    <img src="public/opengraph-image.jpg" alt="Suculentas para tu casa o para regalar. Con maceta y presentación de regalo, de Terraza Suculenta" width="100%">
   </a>
 </p>
 
 <h1 align="center">Terraza Suculenta</h1>
 
 <p align="center">
-  Un pedacito de terraza para tu casa.<br>
+  Suculentas para tu casa o para regalar.<br>
   Suculentas con maceta y presentación de regalo, desde Palermo, Buenos Aires.
 </p>
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BarraMovil from "@/components/BarraMovil";
 import BotonLiquido from "@/components/BotonLiquido";
+import ComoVaArmada from "@/components/ComoVaArmada";
 import ControlPedido from "@/components/ControlPedido";
 import Cuidados from "@/components/Cuidados";
 import Emoji from "@/components/Emoji";
@@ -12,7 +13,13 @@ import MarcoFoto from "@/components/MarcoFoto";
 import Navbar from "@/components/Navbar";
 import Pie from "@/components/Pie";
 import Tamano from "@/components/Tamano";
-import { buscarProducto, formatearPrecio, nombresDe, productos } from "@/lib/datos";
+import {
+  MOSTRAR_ARMADO,
+  buscarProducto,
+  formatearPrecio,
+  nombresDe,
+  productos,
+} from "@/lib/datos";
 import { grafo, migas, producto as esquemaProducto } from "@/lib/esquemas";
 import { fotoDeProducto, fotoParaCompartir } from "@/lib/fotos";
 import { conIdioma, esIdioma } from "@/lib/idiomas";
@@ -117,6 +124,7 @@ export default async function PaginaProducto({ params }) {
               ))}
             </ul>
             <p className="ficha-descripcion">{info.descripcion}</p>
+            {MOSTRAR_ARMADO && <ComoVaArmada idioma={lang} t={t.producto.armado} Titulo="h2" />}
             <h2>{t.producto.cuidados}</h2>
             <Cuidados info={info} t={t.producto} />
             <h2>{t.producto.tamano}</h2>

@@ -276,6 +276,25 @@
   font-weight: 700;
 }
 
+/* Cómo va armada, en corto: ventana de detalle y ficha. */
+.armado-corto {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 48ch;
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+  text-align: left;
+}
+
+.armado-corto ::marker {
+  color: var(--color-hoja);
+}
+
+.armado-corto + .enlace {
+  margin-top: 0.5rem;
+}
+
 @media (min-width: 48rem) {
   .detalle {
     width: min(62rem, 100% - 4rem);
