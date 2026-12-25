@@ -98,16 +98,23 @@
   line-height: 1.4;
 }
 
+/* La fuente de emoji es pesada y la primera pantalla no la usa: en las tarjetas espera al primer gesto. */
+html[data-js]:not([data-gesto]) .tarjeta .pistas li > :first-child {
+  content-visibility: hidden;
+}
+
 /* ------------------------------ Botones ---------------------------- */
 .boton {
   --ola: var(--color-brote);
   --ola-texto: var(--color-sombra);
+  /* Grosor del contorno: se descuenta del relleno para que todas las variantes midan igual. */
+  --filo: 0px;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3.25rem;
-  padding: 0.625rem 1.625rem;
+  padding: 0.625rem calc(1.625rem - var(--filo));
   overflow: clip;
   isolation: isolate;
   border-radius: 99px;
@@ -149,7 +156,8 @@
 .boton-contorno {
   --ola: var(--color-hoja);
   --ola-texto: var(--color-blanco);
-  box-shadow: inset 0 0 0 1.5px var(--color-hoja);
+  --filo: 1.5px;
+  border: var(--filo) solid var(--color-hoja);
   color: var(--color-hoja);
 }
 
@@ -163,13 +171,15 @@
 
 .boton-contorno-claro {
   --ola: var(--color-cal);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-cal) 55%, transparent);
+  --filo: 1.5px;
+  border: var(--filo) solid color-mix(in srgb, var(--color-cal) 55%, transparent);
   color: var(--color-cal);
+  transition: border-color 0.4s;
 }
 
 .boton-grande {
   min-height: 4rem;
-  padding-inline: 2.25rem;
+  padding-inline: calc(2.25rem - var(--filo));
   font-size: 1.25rem;
 }
 
@@ -181,6 +191,16 @@
 /* Con el teclado: lleno y con anillo. */
 .boton:focus-visible .boton-ola {
   clip-path: none !important;
+}
+
+.boton-contorno-claro:focus-visible {
+  border-color: var(--ola);
+}
+
+@media (hover: hover) {
+  .boton-contorno-claro:hover {
+    border-color: var(--ola);
+  }
 }
 
 /* Sin el motor, el relleno sube parejo. */
@@ -504,8 +524,8 @@ html[data-barra="oculta"] .encabezado:not(:focus-within) {
 
   .encabezado-pedido {
     margin-left: 0.5rem;
-    padding-inline: 1.25rem;
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 40%, transparent);
+    padding-inline: calc(1.25rem - 1.5px);
+    border: 1.5px solid color-mix(in srgb, currentColor 40%, transparent);
   }
 }
 

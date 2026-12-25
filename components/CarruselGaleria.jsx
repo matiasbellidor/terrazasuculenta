@@ -19,6 +19,7 @@ export default function CarruselGaleria({ fotos, t }) {
   const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "start", dragFree: true }, [
     desplazamiento,
   ]);
+  const [cerca, acercar] = useState(false);
   const [enPausa, pausar] = useState(false);
   const caja = useRef(null);
   const quieto = useRef(false);
@@ -42,9 +43,13 @@ export default function CarruselGaleria({ fotos, t }) {
     alCambiar();
     reducido.addEventListener("change", alCambiar);
 
-    // Fuera de la pantalla no gasta batería.
-    const vigia = new IntersectionObserver(([{ isIntersecting }]) =>
-      desplazamiento.frenar("lejos", !isIntersecting)
+    // Embla mide toda la tira al arrancar: espera a que esté cerca. Y lejos de la pantalla no gasta batería.
+    const vigia = new IntersectionObserver(
+      ([{ isIntersecting }]) => {
+        if (isIntersecting) acercar(true);
+        desplazamiento.frenar("lejos", !isIntersecting);
+      },
+      { rootMargin: "50% 0px" }
     );
     vigia.observe(caja.current);
     return () => {
@@ -85,7 +90,7 @@ export default function CarruselGaleria({ fotos, t }) {
       className="galeria-caja"
     >
       <div
-        ref={emblaRef}
+        ref={cerca ? emblaRef : undefined}
         className="galeria-ventana"
         // Solo el mouse lo hace más lento: con el dedo no existe "encima".
         onPointerEnter={(evento) => evento.pointerType === "mouse" && desplazamiento.lento(true)}

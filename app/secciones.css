@@ -1,10 +1,79 @@
 /* Secciones de la portada, en el orden en que aparecen. */
 
+/* ------------------------ Lo que todavía no se ve ------------------ */
+/* Desde la primera tarjeta hacia abajo, nada se mide ni se dibuja hasta que uno se acerca: abrir la página
+   le cuesta al celular menos de la mitad. --alto es lo que mide cada tramo, para que la página conserve su
+   largo. Al ir directo a una sección se dibuja todo, así el enlace cae en el lugar justo. */
+html:not(:has(:target)) :is(.catalogo-lista > li, .catalogo ~ section, .otras, .pie) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--alto, 54rem);
+}
+
+.catalogo-lista > li {
+  --alto: 21rem;
+}
+
+.catalogo-lista > li[data-forma="banda"] {
+  --alto: 43rem;
+}
+
+.historia {
+  --alto: 100rem;
+}
+
+.regalos {
+  --alto: 72rem;
+}
+
+.galeria {
+  --alto: 41rem;
+}
+
+.como-comprar {
+  --alto: 30rem;
+}
+
+.pie {
+  --alto: 92rem;
+}
+
+@media (min-width: 40rem) {
+  .catalogo-lista > li {
+    --alto: 48rem;
+  }
+
+  .catalogo-lista > li[data-forma="banda"] {
+    --alto: 38rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .historia {
+    --alto: 250vh;
+  }
+
+  .regalos {
+    --alto: 66rem;
+  }
+
+  .galeria {
+    --alto: 55rem;
+  }
+
+  .pie {
+    --alto: 72rem;
+  }
+}
+
 /* ------------------------------ Portada ---------------------------- */
-/* Foto a pleno sol y una sombra que cae en diagonal: el texto vive en la sombra. */
+/* Foto a pleno sol entre dos sombras que caen en diagonal: arriba la del toldo, abajo la del texto.
+   Son planos lisos inclinados, sin degradados ni recortes: tienen el borde duro del sol del mediodía
+   y el primer cuadro sale mucho antes en un celular. */
 .portada {
   /* Alto de foto libre arriba del texto: en pantallas bajas cede para que se vea el botón. */
   --cielo: clamp(17rem, 100svh - 27rem, 26rem);
+  /* La misma caída en cualquier ancho. */
+  --sesgo: skewY(atan2(4.25rem, 100vw));
   position: relative;
   display: flex;
   flex-direction: column;
@@ -38,17 +107,15 @@
   object-fit: cover;
 }
 
-/* Arriba, la sombra del toldo: ahí se lee el encabezado. */
+/* La sombra del toldo: ahí se lee el encabezado. */
 .portada-foto::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 9rem;
-  background: linear-gradient(
-    rgb(20 35 27 / 0.82),
-    rgb(20 35 27 / 0.6) 45%,
-    transparent
-  );
+  inset: -5rem 0 auto;
+  height: calc(4.5rem + var(--encabezado));
+  background: rgb(20 35 27 / 0.72);
+  transform: var(--sesgo);
+  transform-origin: 0 0;
 }
 
 .portada-texto {
@@ -57,26 +124,30 @@
   padding-bottom: max(2rem, env(safe-area-inset-bottom));
 }
 
-/* El borde de la sombra pasa siempre justo por encima del titular; la segunda capa es la penumbra. */
+/* El borde de la sombra pasa siempre justo por encima del titular. Antes, una franja de penumbra;
+   después, la sombra cerrada, que tapa el final de la foto. */
 .portada-sombra {
   --sobre: 5rem;
   position: absolute;
   inset: calc(var(--cielo) - var(--sobre)) calc(50% - 50vw) 0;
   z-index: -1;
+  background: rgb(20 35 27 / 0.84);
+  transform: var(--sesgo);
+  transform-origin: 0 0;
 }
 
 .portada-sombra::before,
 .portada-sombra::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(rgb(20 35 27 / 0.82) 4rem, var(--color-sombra) 13rem);
-  clip-path: polygon(0 0, 100% 4.25rem, 100% 100%, 0 100%);
+  inset: 3.5rem 0 0;
+  background: var(--color-sombra);
 }
 
 .portada-sombra::before {
-  opacity: 0.35;
-  transform: translateY(-0.5rem);
+  inset: -0.5rem 0 auto;
+  height: 0.5rem;
+  background: rgb(20 35 27 / 0.3);
 }
 
 .portada-texto h1 {
@@ -160,8 +231,8 @@
   }
 
   .portada-foto::after {
-    height: 7rem;
-    background: linear-gradient(rgb(20 35 27 / 0.62), transparent);
+    height: calc(4rem + var(--encabezado));
+    transform: skewY(6deg);
   }
 
   .portada-texto {
@@ -169,17 +240,23 @@
     padding-block: calc(var(--encabezado) + 2rem) clamp(3rem, 8vh, 6rem);
   }
 
+  /* Con lugar al costado, la sombra cae de arriba abajo y el texto queda a la izquierda. */
   .portada-sombra {
     inset: 0;
+    background: none;
+    transform: none;
   }
 
   .portada-sombra::before,
   .portada-sombra::after {
-    background: linear-gradient(to right, rgb(20 35 27 / 0.94) 20%, rgb(20 35 27 / 0.82) 55%);
+    inset: 0;
+    height: auto;
+    background: rgb(20 35 27 / 0.88);
     clip-path: polygon(0 0, 63% 0, 51% 100%, 0 100%);
   }
 
   .portada-sombra::before {
+    background: rgb(20 35 27 / 0.3);
     transform: translateX(0.625rem);
   }
 
@@ -946,8 +1023,8 @@
   place-items: center;
   width: 3rem;
   height: 3rem;
+  border: 1.5px solid var(--color-borde);
   border-radius: 99px;
-  box-shadow: inset 0 0 0 1.5px var(--color-borde);
   color: var(--color-hoja);
   transition:
     background-color 0.2s,
@@ -961,8 +1038,8 @@
 
 @media (hover: hover) {
   .galeria-controles button:hover {
+    border-color: var(--color-hoja);
     background: var(--color-hoja);
-    box-shadow: none;
     color: var(--color-blanco);
   }
 }

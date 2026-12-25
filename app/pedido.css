@@ -9,7 +9,7 @@
 
 .acciones .boton {
   min-height: 3rem;
-  padding-inline: 0.625rem;
+  padding-inline: calc(0.625rem - var(--filo));
   font-size: 1rem;
 }
 
@@ -25,6 +25,7 @@
 }
 
 .control {
+  position: relative;
   display: flex;
   flex: 1 0 7rem;
   align-items: center;
@@ -32,13 +33,25 @@
 }
 
 .control[data-lleno] {
-  box-shadow: inset 0 0 0 1.5px var(--color-hoja);
   color: var(--color-hoja);
 }
 
 .en-sombra .control[data-lleno] {
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-cal) 55%, transparent);
   color: var(--color-cal);
+}
+
+/* El contorno va aparte para que el control no cambie de tamaño al sumar. */
+.control[data-lleno]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.en-sombra .control[data-lleno]::before {
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 
 .control-mas {
@@ -49,7 +62,7 @@
 .control[data-lleno] .control-mas {
   flex: none;
   width: 2.75rem;
-  box-shadow: none;
+  border: 0;
 }
 
 .control[data-lleno] .control-mas .boton-icono + span {
@@ -771,8 +784,8 @@ body:has(.barra-movil[data-visible]) .cookies,
 
 .cookies button {
   min-height: 2.75rem;
+  border: 1.5px solid var(--color-hoja);
   border-radius: 99px;
-  box-shadow: inset 0 0 0 1.5px var(--color-hoja);
   color: var(--color-hoja);
   font-weight: 600;
   transition:

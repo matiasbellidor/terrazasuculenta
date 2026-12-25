@@ -13,7 +13,10 @@ export default function Portada({ idioma, t }) {
   const planta = producto && buscarProducto(producto);
 
   return (
-    <section className="portada" data-sin-barra="" data-portada="">
+    <section id="portada" className="portada" data-sin-barra="" data-portada="">
+      {/* El texto se apoya abajo: si el navegador pintara la portada a medio llegar, saltaría. Con esto
+          espera a tenerla entera para el primer pintado. */}
+      <link rel="expect" href="#portada" blocking="render" />
       <Image src={src} alt="" width={ancho} height={alto} sizes="32px" className="portada-fondo" />
       <div className="portada-foto">
         <Image

@@ -20,6 +20,7 @@ const ESCENA = enServidor
 
 // Corre en el <head>, antes de pintar: elige la versión, permite saltearla y la retira al final.
 // Si la página no termina de cargar, a los 6 segundos muestra igual lo que espera al scroll.
+// data-gesto marca el primer movimiento de la persona: recién ahí se dibujan los emoji de las tarjetas.
 const ARRANQUE = enServidor
   ? `(function () {
   var raiz = document.documentElement, version = "completa";
@@ -39,6 +40,9 @@ const ARRANQUE = enServidor
     });
   }
   eventos.forEach(function (tipo) { addEventListener(tipo, saltar, { capture: true, passive: true }); });
+  ["pointerdown", "pointermove", "keydown", "scroll"].forEach(function (tipo) {
+    addEventListener(tipo, function () { raiz.dataset.gesto = ""; }, { once: true, capture: true, passive: true });
+  });
   document.addEventListener("animationend", function (evento) {
     if (evento.animationName !== "intro-fin") return;
     raiz.dataset.intro = "no";
