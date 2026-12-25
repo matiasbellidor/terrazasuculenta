@@ -61,8 +61,8 @@ function MercadoPago({ t }) {
         <Image
           src={`/qr-mercado-pago.svg?${encodeURIComponent(cuenta.link)}`}
           alt={t.qrAlt}
-          width={180}
-          height={180}
+          width={208}
+          height={208}
           unoptimized
         />
         <figcaption>{t.qr}</figcaption>

@@ -92,7 +92,7 @@ Precios en pesos argentinos. Tocá cada planta para ver su ficha completa en la 
 | **Qué incluye** | La suculenta, su maceta y una presentación de regalo. |
 | **Envíos** | Dentro de CABA. Gratis si tu pedido supera los $100.000; si no, el costo se coordina por WhatsApp. El día también. |
 | **Retiro** | Punto de retiro en Las Cañitas, Palermo. Te pasamos la dirección por WhatsApp. |
-| **Pagos** | Transferencia bancaria, Mercado Pago o efectivo. Los datos para transferir están en «Mi pedido». |
+| **Pagos** | Transferencia bancaria, Mercado Pago o efectivo. El QR de Mercado Pago y los datos para transferir están en «Mi pedido». |
 
 ## Hacé tu pedido
 
