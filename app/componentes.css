@@ -98,9 +98,16 @@
   line-height: 1.4;
 }
 
-/* La fuente de emoji es pesada y la primera pantalla no la usa: en las tarjetas espera al primer gesto. */
-html[data-js]:not([data-gesto]) .tarjeta .pistas li > :first-child {
-  content-visibility: hidden;
+.pistas .emoji {
+  margin-top: 0.075em;
+}
+
+/* Miden según el texto que acompañan. */
+.emoji {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.28em;
 }
 
 /* ------------------------------ Botones ---------------------------- */

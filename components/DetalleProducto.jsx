@@ -7,7 +7,9 @@ import Aviso from "@/components/Aviso";
 import BotonLiquido from "@/components/BotonLiquido";
 import ControlPedido from "@/components/ControlPedido";
 import Cuidados from "@/components/Cuidados";
+import Emoji from "@/components/Emoji";
 import MarcoFoto from "@/components/MarcoFoto";
+import Tamano from "@/components/Tamano";
 import { registrarVistaProducto } from "@/lib/analitica";
 import { buscarProducto, formatearPrecio, nombresDe } from "@/lib/datos";
 import { conIdioma } from "@/lib/idiomas";
@@ -59,11 +61,13 @@ export default function DetalleProducto({ idioma, t, fotos }) {
           <p className="tarjeta-segundo">{secundario}</p>
           <p className="precio">{formatearPrecio(producto.precio, idioma)}</p>
           <p className="detalle-incluye">
-            <span aria-hidden="true">🎁</span> {t.catalogo.incluye}
+            <Emoji>🎁</Emoji> {t.catalogo.incluye}
           </p>
           <p className="detalle-texto">{info.descripcion}</p>
-          <h3 className="sr-only">{t.producto.cuidados}</h3>
+          <h3>{t.producto.cuidados}</h3>
           <Cuidados info={info} t={t.producto} />
+          <h3>{t.producto.tamano}</h3>
+          <Tamano maceta={producto.maceta} t={t.producto} />
           <Link
             href={conIdioma(idioma, `/suculentas/${slug}`)}
             className="enlace"

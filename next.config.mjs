@@ -21,6 +21,8 @@ const nextConfig = {
   images: {
     // AVIF primero: pesa menos que WebP con la misma nitidez.
     formats: ["image/avif", "image/webp"],
+    // Única calidad del sitio: a la vista es igual que 90 y pesa un 30 % menos.
+    qualities: [80],
   },
   turbopack: {
     rules: {

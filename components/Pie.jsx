@@ -1,13 +1,27 @@
 import BotonCookies from "@/components/BotonCookies";
+import Emoji from "@/components/Emoji";
 import { InstagramIcon, WhatsAppIcon } from "@/components/IconosMarca";
 import PedidoEnPie from "@/components/PedidoEnPie";
 import RosetaPie from "@/components/RosetaPie";
 import { INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_VISIBLE } from "@/lib/datos";
 import { conIdioma } from "@/lib/idiomas";
 import { linkWhatsApp } from "@/lib/mensaje";
+import { rellenar } from "@/lib/rellenar";
 import { textos } from "@/lib/textos";
 
 const externo = { target: "_blank", rel: "noopener noreferrer" };
+
+// A la vista va el nombre; con el mouse o el teclado aparece el dato. En el celular se ven los dos.
+function Contacto({ icono: Icono, nombre, dato, ...resto }) {
+  return (
+    <a {...externo} {...resto} className="contacto">
+      <Icono className="size-5" />
+      <span className="contacto-textos">
+        <span>{nombre}</span> <span>{dato}</span>
+      </span>
+    </a>
+  );
+}
 
 // La última escena: primero el pedido, después las respuestas que faltan y al final los enlaces.
 // `inicio` es la portada cuando el pie está en otra página; en la portada alcanza con el ancla.
@@ -55,7 +69,7 @@ export default function Pie({ idioma, enPortada = false }) {
           <ul className="pie-respuestas">
             {t.pie.respuestas.map(({ emoji, texto }) => (
               <li key={texto}>
-                <span aria-hidden="true">{emoji}</span>
+                <Emoji>{emoji}</Emoji>
                 {texto}
               </li>
             ))}
@@ -77,16 +91,22 @@ export default function Pie({ idioma, enPortada = false }) {
           </nav>
           <ul>
             <li>
-              <a href={INSTAGRAM_URL} {...externo}>
-                <InstagramIcon className="size-5" />
-                {INSTAGRAM_USUARIO}
-              </a>
+              <Contacto
+                href={linkWhatsApp(t.whatsapp.consulta)}
+                icono={WhatsAppIcon}
+                nombre={t.pie.contacto}
+                dato={WHATSAPP_VISIBLE}
+                aria-label={rellenar(t.pie.contactoAria, { numero: WHATSAPP_VISIBLE })}
+                data-ubicacion="pie"
+              />
             </li>
             <li>
-              <a href={linkWhatsApp(t.whatsapp.consulta)} {...externo} data-ubicacion="pie">
-                <WhatsAppIcon className="size-5" />
-                {WHATSAPP_VISIBLE}
-              </a>
+              <Contacto
+                href={INSTAGRAM_URL}
+                icono={InstagramIcon}
+                nombre={t.nav.instagram}
+                dato={INSTAGRAM_USUARIO}
+              />
             </li>
           </ul>
           <p className="pie-derechos">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BotonLiquido from "@/components/BotonLiquido";
 import ControlPedido from "@/components/ControlPedido";
+import Emoji from "@/components/Emoji";
 import MarcoFoto from "@/components/MarcoFoto";
 import { formatearPrecio, nombresDe } from "@/lib/datos";
 import { fotoDeProducto } from "@/lib/fotos";
@@ -44,21 +45,21 @@ export default function TarjetaProducto({ producto, idioma, t, abre }) {
         <p className="precio">{formatearPrecio(producto.precio, idioma)}</p>
         <ul className="pistas">
           <li>
-            <span aria-hidden="true">☀️</span>
+            <Emoji>☀️</Emoji>
             <span>
               <span className="sr-only">{t.catalogo.luz}: </span>
               {info.luzCorta}
             </span>
           </li>
           <li>
-            <span aria-hidden="true">💧</span>
+            <Emoji>💧</Emoji>
             <span>
               <span className="sr-only">{t.catalogo.riego}: </span>
               {info.riegoCorto}
             </span>
           </li>
           <li>
-            <span aria-hidden="true">🎁</span>
+            <Emoji>🎁</Emoji>
             <span>{t.catalogo.incluye}</span>
           </li>
         </ul>

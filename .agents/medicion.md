@@ -24,6 +24,7 @@ Analytics se carga recién cuando la persona acepta el aviso de cookies. El avis
 | `view_item` | Al abrir la ventana de detalle o una ficha `/suculentas/...` | `currency`, `value`, `items` | Qué plantas interesan más |
 | `add_to_cart` | Al sumar una planta a "Mi pedido" o subir su cantidad | `currency`, `value`, `items` | Qué plantas se combinan |
 | `view_cart` | Al abrir "Mi pedido" con algo adentro | `currency`, `value`, `items` | Cuántos pedidos se arman |
+| `begin_checkout` | Al pasar al pago por transferencia dentro de "Mi pedido" | `currency`, `value`, `items` | Cuántos quieren pagar en el momento |
 | `generate_lead` | Clic en cualquier enlace de WhatsApp | `method` = whatsapp; `ubicacion`; `producto`; `idioma`. Si es una planta o un pedido: `currency`, `value` e `items`. Si es un pedido: `entrega` y `regalo` | **Conversión principal**: qué se pide y qué botón genera mensajes |
 
 **Valores de `ubicacion`:**
@@ -41,19 +42,23 @@ Analytics se carga recién cuando la persona acepta el aviso de cookies. El avis
 | `pie` | Cierre de la página |
 | `barra_movil` | Barra fija del celular |
 | `pedido` | "Enviar pedido por WhatsApp" dentro de "Mi pedido" |
+| `pago` | "Ya transferí, mandar comprobante", en el paso de pago |
 
 **Valores de `producto`:** el slug de la planta, `pedido` (pedido armado) o `consulta` (mensaje sin planta).
 **Valores de `entrega`:** `envio`, `retiro` o `sin elegir`. **Valores de `regalo`:** `si` o `no`.
 
-**Limitación:** el evento cuenta clics que abren WhatsApp, no ventas cerradas. La venta se confirma en el chat.
+**Limitación:** el evento cuenta clics que abren WhatsApp, no ventas cerradas. La venta se confirma en el chat. Con `ubicacion` = `pago` pasa lo mismo: la persona avisa que transfirió, y la plata se comprueba en el banco.
+
+El paso de pago sale de `CUENTA_BANCARIA` (`lib/datos.js`). Si se vacían el alias y el CVU, desaparece, y con él `begin_checkout` y `ubicacion` = `pago`.
 
 ## Preguntas que conviene mirar cada mes
 - Pedidos de más de una planta: `generate_lead` con `producto` = `pedido`, y su `value` promedio.
 - De los que abren "Mi pedido" (`view_cart`), cuántos lo envían (`generate_lead` con `producto` = `pedido`).
+- De los que llegan al pago (`begin_checkout`), cuántos mandan el comprobante (`generate_lead` con `ubicacion` = `pago`).
 - Qué `ubicacion` genera más mensajes en el celular: `tarjeta`, `barra_movil` o `pedido`.
 
 ## Privacidad
-**La dedicatoria y el barrio nunca se mandan a Analytics.** Los eventos propios no los incluyen. El riesgo está en la medición mejorada: GA4 guarda la dirección completa de cada clic saliente, y la de un pedido de WhatsApp lleva el mensaje escrito. Por eso `components/Analitica.jsx` corta ese clic antes de que Analytics lo vea. Si alguna vez se cambia ese archivo, hay que volver a probarlo.
+**La dedicatoria y el barrio nunca se mandan a Analytics.** Los datos de la cuenta bancaria tampoco. Los eventos propios no los incluyen. El riesgo está en la medición mejorada: GA4 guarda la dirección completa de cada clic saliente, y la de un pedido de WhatsApp lleva el mensaje escrito. Por eso `components/Analitica.jsx` corta ese clic antes de que Analytics lo vea. Si alguna vez se cambia ese archivo, hay que volver a probarlo.
 
 ## Link para la bio de Instagram
 Usá este link en la bio, reemplazando el dominio por el real:

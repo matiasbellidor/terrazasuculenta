@@ -1,3 +1,5 @@
+import Emoji from "@/components/Emoji";
+
 export default function ComoComprar({ t }) {
   return (
     <section id="como-comprar" aria-labelledby="como-comprar-titulo" className="como-comprar">
@@ -8,8 +10,8 @@ export default function ComoComprar({ t }) {
         <ol className="pasos">
           {t.comoComprar.pasos.map(({ emoji, titulo, texto }) => (
             <li key={titulo}>
-              <span className="paso-emoji" aria-hidden="true">
-                {emoji}
+              <span className="paso-emoji">
+                <Emoji>{emoji}</Emoji>
               </span>
               <h3>{titulo}</h3>
               <p>{texto}</p>

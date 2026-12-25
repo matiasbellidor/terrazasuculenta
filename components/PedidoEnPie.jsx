@@ -1,7 +1,8 @@
 "use client";
 
 import BotonLiquido from "@/components/BotonLiquido";
-import { buscarProducto, formatearPrecio, nombresDe } from "@/lib/datos";
+import { cuenta } from "@/lib/cuenta";
+import { buscarProducto, formatearPrecio, nombresDe, tieneEnvioGratis } from "@/lib/datos";
 import { linkWhatsApp, mensajeDePedido } from "@/lib/mensaje";
 import { abrirPedido, totalesDe, usePedido } from "@/lib/pedido";
 
@@ -38,6 +39,12 @@ export default function PedidoEnPie({ idioma, t, consulta }) {
             </li>
           );
         })}
+        {pedido.entrega !== "retiro" && tieneEnvioGratis(total) && (
+          <li>
+            <span>{t.pedido.envio}</span>
+            <span>{t.pedido.gratis}</span>
+          </li>
+        )}
         <li className="pie-total">
           <span>{t.pedido.total}</span>
           <span className="precio">{formatearPrecio(total, idioma)}</span>
@@ -54,7 +61,7 @@ export default function PedidoEnPie({ idioma, t, consulta }) {
         {t.pie.botonPedido}
       </BotonLiquido>
       <button type="button" className="enlace" onClick={() => abrirPedido()}>
-        {t.pedido.ver}
+        {cuenta ? t.pedido.verYPagar : t.pedido.ver}
       </button>
     </div>
   );

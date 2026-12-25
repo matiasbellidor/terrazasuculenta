@@ -1,6 +1,6 @@
 # Product Marketing Context — Terraza Suculenta
 
-**Document version:** v4
+**Document version:** v6
 **Last updated:** 2026-12-24
 
 > **Fuentes:** **[dueña]** = lo confirmó el usuario. **[sitio]** = texto redactado por Claude, sin validar con clientes. **[inferido]** = deducción a confirmar. **PENDIENTE** = falta el dato; no inventarlo.
@@ -9,11 +9,14 @@
 **One-liner:** Tienda boutique de suculentas en Palermo (CABA): cada planta viene con su maceta y una presentación de regalo, y se compra por WhatsApp. [dueña]
 **What it does:** Vende suculentas de interior como objeto decorativo. El cliente elige en el catálogo web, escribe por WhatsApp con un mensaje ya armado y se coordinan el pago y la entrega. [dueña]
 **Product category:** Suculentas y plantas de interior para decorar y regalar. [dueña]
-**Product type:** Comercio local B2C, sin local a la calle. Catálogo web con "Mi pedido" (se arma en el navegador, sin cuentas ni pago online); la venta se cierra por chat. [dueña]
-**Business model:** Venta por unidad. **$34.999 ARS** por planta y **$15.799 ARS** las "sucus mini para regalar". El precio incluye la suculenta, su maceta y la presentación de regalo. [dueña]
-- **Pagos:** transferencia bancaria, Mercado Pago o efectivo. [dueña]
-- **Entrega:** envíos dentro de CABA, o retiro en un punto de Las Cañitas (Palermo). La dirección se pasa por WhatsApp y el horario se coordina. [dueña]
-- PENDIENTE: costo y demora del envío.
+**Product type:** Comercio local B2C, sin local a la calle. Catálogo web con "Mi pedido", que se arma en el navegador y sin crear una cuenta; la venta se cierra por chat. [dueña]
+**Business model:** Venta por unidad. **$48.999 ARS** por planta y **$22.119 ARS** las "sucus mini para regalar" (suba del 40 %, 2026-12-24). El precio incluye la suculenta, su maceta y la presentación de regalo. [dueña]
+- **Pagos:** transferencia bancaria, Mercado Pago o efectivo. Desde "Mi pedido" se paga en el momento: copiar el alias o el CVU, transferir y mandar el comprobante por WhatsApp. La plata se comprueba en la cuenta, el sitio no lo sabe. [dueña]
+- PENDIENTE: el link de cobro de Mercado Pago de la misma cuenta (`link` de `CUENTA_BANCARIA` en `lib/datos.js`), sin monto fijo. Al cargarlo aparecen el botón "Pagar con Mercado Pago" y el QR.
+- **Tamaño y apariencia:** el tamaño se indica según el diámetro de la maceta en la que crece. Todas las plantas son únicas y pueden variar en forma y color según la época del año. [dueña]
+- PENDIENTE: el diámetro de cada maceta (`maceta` en `lib/datos.js`). Mientras falte, la ficha invita a pedir la medida por WhatsApp.
+- **Entrega:** envíos dentro de CABA, gratis si el pedido supera los $100.000 (`ENVIO_GRATIS_DESDE` en `lib/datos.js`), o retiro en un punto de Las Cañitas (Palermo). La dirección se pasa por WhatsApp y el horario se coordina. [dueña]
+- PENDIENTE: costo del envío por debajo de $100.000 y demora.
 - PENDIENTE: si los arreglos en cuencos de Instagram están a la venta y desde qué precio. La sección está hecha y apagada (`MOSTRAR_ARREGLOS` en `lib/datos.js`).
 - **Catálogo (fotos reales de la dueña):** Crassula ovata 'Gollum', Pachyphytum oviferum, Echeveria, Haworthiopsis fasciata (cebrita), Mix de rosetas coloridas (pachyveria y otras) y Sucus mini para regalar. Las fichas de cuidado las redactó Claude a partir de fuentes de jardinería: PENDIENTE que las valide la dueña.
 
@@ -44,17 +47,19 @@ PENDIENTE: la dueña no nombró competidores.
 
 ## Differentiation
 - Presentación de regalo incluida en el precio. [dueña]
-- Precios simples: $34.999 por planta y $15.799 las sucus mini, siempre con maceta. [dueña]
+- Precios simples: $48.999 por planta y $22.119 las sucus mini, siempre con maceta. [dueña]
+- Envío gratis en CABA arriba de $100.000. [dueña]
 - Trato directo por WhatsApp, con retiro en Las Cañitas o envío en CABA. [dueña]
 - Selección con criterio estético ("boutique", "simplicidad y estética"). [dueña]
 
 ## Objections
 | Objection | Response |
 |---|---|
-| "¿Cómo la recibo?" | Envío en CABA o retiro en Las Cañitas, coordinado por WhatsApp. [dueña] |
+| "¿Cómo la recibo?" | Envío en CABA (gratis arriba de $100.000) o retiro en Las Cañitas, coordinado por WhatsApp. [dueña] |
 | "¿Cómo pago?" | Transferencia, Mercado Pago o efectivo. [dueña] |
-| "$34.999 es caro para una suculenta" | Incluye maceta y presentación de regalo. [dueña] |
+| "$48.999 es caro para una suculenta" | Incluye maceta y presentación de regalo. [dueña] |
 | "Se me va a morir" | Ficha de cuidados por planta y consultas por WhatsApp. [sitio] |
+| "¿Me llega igual a la de la foto?" | Cada planta es única: forma y color cambian con la época del año. [dueña] |
 | "¿Es confiable?" | Más de 1.600 seguidores en Instagram (1.649 en diciembre de 2026); funcionan desde 2023. [dueña] |
 
 **Anti-persona:** quien busca la planta más barata o compras mayoristas. [inferido]
@@ -111,6 +116,8 @@ No hacen anuncios por ahora.
 | 2026-12-24 | No decir que las plantas se cultivan en la terraza: las fotos las muestran ahí y es todo lo que se sabe | Brief del rediseño | Copy | active |
 
 ## Changelog
+- v6 (2026-12-24) — Pago por transferencia desde "Mi pedido" (falta el link de Mercado Pago para el botón y el QR) y aclaración de tamaño y apariencia en cada ficha (faltan los diámetros).
+- v5 (2026-12-24) — Precios 40 % más altos ($48.999 y $22.119) y envío gratis en CABA arriba de $100.000.
 - v4 (2026-12-24) — Rediseño "La terraza": pedido de varias plantas en un solo mensaje, sección de regalos, 1.649 seguidores, sin ilustraciones generadas.
 - v3 (2026-10-18) — Nuevo catálogo con fotos reales de la dueña (6 artículos) y segundo precio: $15.799 las sucus mini para regalar.
 - v2 (2026-10-18) — Respuestas de la dueña: pagos, envíos en CABA, retiro en Las Cañitas, qué incluye el precio, voseo, dominio vercel.app, 1.004 seguidores en Instagram, compran para casa y para regalar.

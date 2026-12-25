@@ -5,14 +5,16 @@ import BarraMovil from "@/components/BarraMovil";
 import BotonLiquido from "@/components/BotonLiquido";
 import ControlPedido from "@/components/ControlPedido";
 import Cuidados from "@/components/Cuidados";
+import Emoji from "@/components/Emoji";
 import EventoVistaProducto from "@/components/EventoVistaProducto";
 import JsonLd from "@/components/JsonLd";
 import MarcoFoto from "@/components/MarcoFoto";
 import Navbar from "@/components/Navbar";
 import Pie from "@/components/Pie";
+import Tamano from "@/components/Tamano";
 import { buscarProducto, formatearPrecio, nombresDe, productos } from "@/lib/datos";
 import { grafo, migas, producto as esquemaProducto } from "@/lib/esquemas";
-import { fotoDeProducto } from "@/lib/fotos";
+import { fotoDeProducto, fotoParaCompartir } from "@/lib/fotos";
 import { conIdioma, esIdioma } from "@/lib/idiomas";
 import { linkWhatsApp, mensajeDePlanta } from "@/lib/mensaje";
 import { rellenar } from "@/lib/rellenar";
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }) {
   if (!planta || !esIdioma(lang)) notFound();
   const { principal, secundario } = nombresDe(planta, lang);
   const nombre = `${principal} (${secundario})`;
-  const { src, ancho, alto, alt } = fotoDeProducto(slug, lang);
+  const { src, ancho, alto, alt } = fotoParaCompartir(slug, lang);
   const descripcion = `${planta[lang].descripcion} ${formatearPrecio(planta.precio, lang)}. ${textos[lang].catalogo.incluye}.`;
 
   return {
@@ -90,7 +92,7 @@ export default async function PaginaProducto({ params }) {
             <p className="tarjeta-segundo">{secundario}</p>
             <p className="precio">{formatearPrecio(planta.precio, lang)}</p>
             <p className="detalle-incluye">
-              <span aria-hidden="true">🎁</span> {t.catalogo.incluye}
+              <Emoji>🎁</Emoji> {t.catalogo.incluye}
             </p>
             <div className="ficha-acciones" data-sin-barra="">
               <div className="acciones">
@@ -109,7 +111,7 @@ export default async function PaginaProducto({ params }) {
             <ul className="pistas">
               {t.pie.respuestas.map(({ emoji, texto }) => (
                 <li key={texto}>
-                  <span aria-hidden="true">{emoji}</span>
+                  <Emoji>{emoji}</Emoji>
                   <span>{texto}</span>
                 </li>
               ))}
@@ -117,6 +119,8 @@ export default async function PaginaProducto({ params }) {
             <p className="ficha-descripcion">{info.descripcion}</p>
             <h2>{t.producto.cuidados}</h2>
             <Cuidados info={info} t={t.producto} />
+            <h2>{t.producto.tamano}</h2>
+            <Tamano maceta={planta.maceta} t={t.producto} />
           </div>
         </article>
 

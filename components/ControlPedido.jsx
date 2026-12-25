@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Minus, Plus } from "lucide-react";
 import BotonLiquido from "@/components/BotonLiquido";
 import { contarPlantas } from "@/components/BotonPedido";
-import { buscarProducto, formatearPrecio, nombresDe } from "@/lib/datos";
+import { buscarProducto, formatearPrecio, nombresDe, tieneEnvioGratis } from "@/lib/datos";
 import {
   MAXIMO_POR_PLANTA,
   avisar,
@@ -29,13 +29,16 @@ export default function ControlPedido({ slug, idioma, t, variante = "contorno" }
       items: [...items.filter((item) => item.slug !== slug), { slug, cantidad: nueva }],
     });
     const mensaje = nueva === 0 ? t.quitada : cantidad === 0 ? t.sumada : t.cambiada;
-    avisar(
-      rellenar(mensaje, {
-        nombre,
-        cantidad: cantidad === 0 ? contarPlantas(total.cantidad, t) : nueva,
-        total: formatearPrecio(total.total, idioma),
-      })
-    );
+    const cambio = rellenar(mensaje, {
+      nombre,
+      cantidad: cantidad === 0 ? contarPlantas(total.cantidad, t) : nueva,
+      total: formatearPrecio(total.total, idioma),
+    });
+    const llegaAlEnvioGratis =
+      pedido.entrega !== "retiro" &&
+      tieneEnvioGratis(total.total) &&
+      !tieneEnvioGratis(totalesDe(pedido).total);
+    avisar(llegaAlEnvioGratis ? `${cambio} ${t.envioGratis}` : cambio);
     if (nueva === 0) mas.current?.focus();
   };
 

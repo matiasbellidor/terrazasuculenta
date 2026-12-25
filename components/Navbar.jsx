@@ -13,7 +13,7 @@ const externo = { target: "_blank", rel: "noopener noreferrer" };
 
 export function Marca({ inicio }) {
   return (
-    <Link href={inicio} className="marca">
+    <Link href={inicio} className="marca" data-arriba="">
       <Image
         src="/images/roseta.svg"
         alt=""

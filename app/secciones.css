@@ -71,7 +71,7 @@ html:not(:has(:target)) :is(.catalogo-lista > li, .catalogo ~ section, .otras, .
    y el primer cuadro sale mucho antes en un celular. */
 .portada {
   /* Alto de foto libre arriba del texto: en pantallas bajas cede para que se vea el botón. */
-  --cielo: clamp(17rem, 100svh - 27rem, 26rem);
+  --cielo: clamp(min(17rem, 100svh - 22.25rem), 100svh - 27rem, 26rem);
   /* La misma caída en cualquier ancho. */
   --sesgo: skewY(atan2(4.25rem, 100vw));
   position: relative;
@@ -191,7 +191,7 @@ html:not(:has(:target)) :is(.catalogo-lista > li, .catalogo ~ section, .otras, .
 
 @media (min-width: 40rem) {
   .portada {
-    --cielo: clamp(17rem, 100svh - 27rem, 38rem);
+    --cielo: clamp(17rem, 100svh - 28.75rem, 38rem);
     min-height: min(100svh, 68rem);
   }
 
@@ -1093,8 +1093,6 @@ html:not([data-js]) .galeria-ventana {
 
 .paso-emoji {
   grid-row: 1 / 3;
-  /* El dibujo trae aire a los costados: así queda a plomo con el texto. */
-  margin-left: -0.12em;
   font-size: 2.25rem;
   line-height: 1.1;
 }
@@ -1511,6 +1509,10 @@ html:not([data-js]) .galeria-ventana {
   line-height: 1.4;
 }
 
+.pie-respuestas .emoji {
+  margin-top: 0.075em;
+}
+
 .pie-datos {
   display: grid;
   gap: 1rem 2rem;
@@ -1534,6 +1536,51 @@ html:not([data-js]) .galeria-ventana {
 
 .pie-datos a:hover {
   text-decoration-line: underline;
+}
+
+/* Los dos textos comparten el lugar, así nada se corre cuando uno reemplaza al otro. */
+.contacto-textos {
+  display: grid;
+  line-height: 1.3;
+}
+
+.contacto-textos > :last-child {
+  color: rgb(238 241 236 / 0.78);
+  font-size: var(--text-nota);
+}
+
+@media (hover: hover) {
+  .contacto-textos {
+    padding-block: 0.25rem;
+    overflow: clip;
+  }
+
+  .contacto-textos > span {
+    grid-area: 1 / 1;
+    transition:
+      transform 0.4s var(--asoma),
+      opacity 0.2s;
+  }
+
+  .contacto-textos > :last-child {
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .contacto:not(:hover, :focus-visible) .contacto-textos > :last-child,
+  .contacto:is(:hover, :focus-visible) .contacto-textos > :first-child {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contacto:not(:hover, :focus-visible) .contacto-textos > :last-child {
+    transform: translateY(100%);
+  }
+
+  .contacto:is(:hover, :focus-visible) .contacto-textos > :first-child {
+    transform: translateY(-100%);
+  }
 }
 
 .pie-datos p {
